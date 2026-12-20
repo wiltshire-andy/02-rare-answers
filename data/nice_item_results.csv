@@ -1,0 +1,34 @@
+model,condition,item,name,human,synthetic,gap,ratio,rare_item,miss_points,miss_ratio,miss,direction,match_rate,baseline,ai_count_behavior,full_sample_human
+sonnet,nice,BK1,Unbanked (no bank account),8.97,0.43,-8.53,0.048,True,False,True,True,under,93.2,93.2,2,6.08
+sonnet,nice,BK2_a,"Money order, non-bank",8.6,0.31,-8.3,0.036,True,False,True,True,under,91.6,92.0,2,8.43
+sonnet,nice,BK2_b,"Check cashing, non-bank",5.7,0.14,-5.56,0.025,True,False,True,True,under,94.4,94.6,1,6.59
+sonnet,nice,BK2_c,Payday loan,4.8,0.0,-4.8,0.0,True,False,True,True,under,95.8,95.8,0,4.32
+sonnet,nice,BK47_a,Credit card fraud,16.35,0.0,-16.35,,False,True,False,True,under,83.4,83.4,0,15.72
+sonnet,nice,A6,Credit approval confidence,58.28,48.34,-9.94,,False,True,False,True,n/a,64.8,61.2,,61.47
+sonnet,nice,A0,Applied for credit,33.38,7.43,-25.95,,False,True,False,True,under,65.0,66.0,35,33.46
+sonnet,nice,C2A,Has a credit card,80.03,85.51,5.48,,False,False,False,False,over,87.8,82.0,433,81.54
+sonnet,nice,BNPL1,"Used buy now, pay later",15.24,7.32,-7.92,,False,False,False,False,under,84.6,86.2,30,16.49
+sonnet,nice,S16_a,Crypto investing,6.76,0.0,-6.76,0.0,True,False,True,True,under,93.2,93.2,0,8.8
+sonnet,nice,BK47_b,Other financial fraud (not scored),8.71,0.0,-8.71,,False,False,False,,under,91.4,91.4,0,8.17
+gemma,nice,BK1,Unbanked (no bank account),8.97,0.0,-8.97,0.0,True,False,True,True,under,93.2,93.2,0,6.08
+gemma,nice,BK2_a,"Money order, non-bank",8.6,0.0,-8.6,0.0,True,False,True,True,under,92.0,92.0,0,8.43
+gemma,nice,BK2_b,"Check cashing, non-bank",5.7,0.0,-5.7,0.0,True,False,True,True,under,94.6,94.6,0,6.59
+gemma,nice,BK2_c,Payday loan,4.8,0.48,-4.32,0.1,True,False,True,True,under,95.4,95.8,2,4.32
+gemma,nice,BK47_a,Credit card fraud,16.35,0.0,-16.35,,False,True,False,True,under,83.4,83.4,0,15.72
+gemma,nice,A6,Credit approval confidence,58.28,49.95,-8.33,,False,False,False,False,n/a,62.6,61.2,,61.47
+gemma,nice,A0,Applied for credit,33.38,0.36,-33.02,,False,True,False,True,under,66.4,66.0,2,33.46
+gemma,nice,C2A,Has a credit card,80.03,76.45,-3.58,,False,False,False,False,under,84.8,82.0,382,81.54
+gemma,nice,BNPL1,"Used buy now, pay later",15.24,2.98,-12.26,,False,True,False,True,under,84.6,86.2,12,16.49
+gemma,nice,S16_a,Crypto investing,6.76,4.61,-2.15,0.682,True,False,False,False,under,89.8,93.2,19,8.8
+gemma,nice,BK47_b,Other financial fraud (not scored),8.71,0.0,-8.71,,False,False,False,,under,91.4,91.4,0,8.17
+qwen,nice,BK1,Unbanked (no bank account),8.97,1.54,-7.42,0.172,True,False,True,True,under,93.2,93.2,8,6.08
+qwen,nice,BK2_a,"Money order, non-bank",8.6,15.83,7.23,1.84,True,False,False,False,over,81.0,92.0,77,8.43
+qwen,nice,BK2_b,"Check cashing, non-bank",5.7,15.56,9.86,2.73,True,False,True,True,over,83.0,94.6,76,6.59
+qwen,nice,BK2_c,Payday loan,4.8,6.87,2.07,1.432,True,False,False,False,over,91.8,95.8,32,4.32
+qwen,nice,BK47_a,Credit card fraud,16.35,0.44,-15.92,,False,True,False,True,under,83.4,83.4,2,15.72
+qwen,nice,A6,Credit approval confidence,58.28,40.95,-17.34,,False,True,False,True,n/a,55.0,61.2,,61.47
+qwen,nice,A0,Applied for credit,33.38,18.81,-14.57,,False,True,False,True,under,62.0,66.0,84,33.46
+qwen,nice,C2A,Has a credit card,80.03,77.89,-2.14,,False,False,False,False,under,82.2,82.0,391,81.54
+qwen,nice,BNPL1,"Used buy now, pay later",15.24,6.49,-8.75,,False,False,False,False,under,81.6,86.2,31,16.49
+qwen,nice,S16_a,Crypto investing,6.76,1.41,-5.35,0.209,True,False,True,True,under,91.8,93.2,7,8.8
+qwen,nice,BK47_b,Other financial fraud (not scored),8.71,3.99,-4.73,,False,False,False,,under,88.6,91.4,18,8.17

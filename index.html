@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI panels miss on uncommon answers, and how to fix it</title>
+<meta name="claude:search" content="A newspaper-style data article on AI survey twins and uncommon financial behaviors, from a market research newsletter. Readers scroll a single text column with a few plain charts: a dot chart with a three-way toggle, a dot-grid dice illustration and a line chart by age. Also called a data story or explainer.">
+<meta name="description" content="I asked 500 AI twins of real human respondents about their money. Less common behaviors and events vanished until I changed how I asked the question.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why AI panels miss on uncommon answers, and how to fix it">
+<meta property="og:description" content="I asked 500 AI twins of real human respondents about their money. Less common behaviors and events vanished until I changed how I asked the question.">
+<meta property="og:url" content="https://ambilixer.github.io/02-rare-answers/">
+<meta property="og:image" content="https://ambilixer.github.io/02-rare-answers/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ambilixer.github.io/02-rare-answers/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:site_name" content="The Test Cell">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--f-display:'Inter Tight',Inter,system-ui,sans-serif;--f-text:Inter,system-ui,sans-serif}
+/* VOICE a newspaper data article: mostly text, a few plain charts that each make one point
+   COLOUR white ground, ink for real people, Sonnet orange for the AI twins (same orange as piece one)
+   LAYOUT one reading column; charts a little wider than the text on laptops, full width on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151b);--ink:light-dark(#121a22,#eef1f4);--mute:light-dark(#56606b,#a9b3bd);--rule:light-dark(#e3e7eb,#26313b);--grid:light-dark(#eef1f4,#1d2731);--son:light-dark(#eb6834,#e8703f);--no:light-dark(#d5dbe1,#33404c);--track:light-dark(#9aa4ae,#6b7782);--pill:light-dark(#c4501f,#e8703f);--pill-ink:light-dark(#ffffff,#10151b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17.5px/1.65 var(--f-text);overflow-x:clip}
+article{padding:clamp(28px,5vw,64px) max(5vw,18px) 24px}
+.col{max-width:660px;margin:0 auto}
+.wide{max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.08 var(--f-display);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:700 clamp(22px,2.6vw,26px)/1.2 var(--f-display);letter-spacing:-.01em;margin:44px 0 10px}
+.dek{font-size:clamp(18px,1.8vw,20px);line-height:1.5;color:var(--mute);margin:0}
+.byline{font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin:18px 0 34px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.byline b{color:var(--ink);font-weight:600}
+p{margin:0 0 1.05em}
+ol,ul{padding-left:1.3em;margin:0 0 1.05em}
+li{margin-bottom:.55em}
+li::marker{color:var(--mute)}
+figure{margin:34px auto 34px;padding:0}
+.fig-h{font:700 18px/1.3 var(--f-display);margin:0 0 4px}
+.fig-sub{font-size:14.5px;line-height:1.45;color:var(--mute);margin:0 0 14px}
+figcaption{font-size:13px;line-height:1.45;color:var(--mute);margin-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--mute);margin:0 0 6px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.key i.real{border:2px solid var(--ink);background:var(--bg)}
+.key i.twin{background:var(--son)}
+.key i.no{background:var(--no)}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+svg .m{fill:var(--mute)}
+svg .tick{font-size:12px;fill:var(--mute)}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .base{stroke:var(--rule);stroke-width:1}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.seg button{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;min-height:38px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible,.roll:focus-visible{outline:2px solid var(--son);outline-offset:2px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+svg .fade{transition:opacity .45s ease}
+svg .fade.off{opacity:0}
+.tw{color:light-dark(#c4501f,#f08a5d);font-weight:600}
+.rp{font-weight:600}
+.key b.zero{display:inline-block;font:700 11px/1 Inter,sans-serif;color:var(--pill-ink);background:var(--pill);border-radius:999px;padding:3px 6px}
+.dice-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 16px;font-size:14px;color:var(--mute)}
+.personas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,24px)}
+.pcard{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 14px}
+.pcard h4{font:700 16px/1.2 var(--f-display);margin:0}
+.pcard .psub{font-size:13.5px;color:var(--mute);margin:2px 0 12px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.chips li{margin:0;font-size:14px;line-height:1.2;padding:7px 11px;border-radius:999px;background:var(--grid);border:1px solid var(--rule);transition:opacity .4s ease,transform .4s ease}
+.pcard.rich .chips li{background:light-dark(#fdeee7,#3a2418);border-color:light-dark(#f6c9b3,#6b3a22)}
+.chips li.off{opacity:0;transform:translateY(6px)}
+@media(max-width:560px){.personas{grid-template-columns:minmax(0,1fr)}}
+.state-note{font-size:14.5px;line-height:1.45;margin:10px 0 0;min-height:2.9em}
+.state-note b{font-weight:600}
+.grids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,40px)}
+.grids svg{max-width:300px}
+.grids h4{font:600 15px/1.3 Inter,system-ui,sans-serif;margin:0 0 2px}
+.grids .cnt{font:700 26px/1.1 var(--f-display);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.grids .cnt small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.grids .cnt.y{color:var(--son)}
+.roll{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.roll:hover{border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:bottom}
+th{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--mute)}
+td.n,th.n{text-align:right;padding-right:0;padding-left:10px;white-space:nowrap}
+td.son{color:var(--son);font-weight:600}
+article a{color:inherit;text-decoration:underline;text-decoration-color:var(--tc-mag-ul);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .15s}
+article a:hover{color:var(--tc-mag-ul)}
+.method{font-size:15.5px;line-height:1.6}
+.method li{margin-bottom:.7em}
+.disc{font-size:14.5px;color:var(--mute)}
+.theme-btn{font:500 13px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.theme-btn:focus-visible{outline:2px solid var(--son);outline-offset:2px}
+@media(max-width:560px){body{font-size:17px}.grids{gap:14px}.grids .cnt{font-size:22px}figure{margin:28px auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* The Test Cell: masthead, footer and text links. Brand colours stay in this chrome
+   and in link underlines only, never in the charts, so they can't be mistaken for a model colour. */
+:root{--tc-mag:#c9006c;--tc-org:#ff9900;--tc-mag-ul:light-dark(#c9006c,#ff5fae);--tc-grad:linear-gradient(90deg,var(--tc-mag),var(--tc-org))}
+.tc-mast{position:relative;padding:10px max(5vw,16px)}
+.tc-mast::after,.tc-foot::before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--tc-grad)}
+.tc-mast::after{bottom:0}
+.tc-mast-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tc-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.tc-logo{display:block;height:30px;width:auto;padding:3px 5px;border-radius:6px;background:light-dark(transparent,#ffffff)}
+.tc-name{font:700 18px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.tc-nav{display:flex;align-items:center;gap:8px}
+.tc-link,main a,section a,.tc-foot p a{color:inherit;text-decoration:underline;text-decoration-color:var(--tc-mag-ul);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .15s}
+main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
+.tc-nav a{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.tc-nav a:hover{color:var(--tc-mag)}
+.tc-nav a.tc-sub{background:var(--tc-mag);color:#ffffff;font-weight:600;padding:8px 16px}
+.tc-nav a.tc-sub:hover{background:#a80059;color:#ffffff}
+.tc-nav .theme-btn{position:static}
+.tc-foot{position:relative;padding:28px max(5vw,16px) 36px;margin-top:8px}
+.tc-foot::before{top:0}
+.tc-foot-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px}
+.tc-foot .tc-logo{height:40px}
+.tc-foot p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+.tc-foot p+p{margin-top:4px}
+.tc-foot .tc-by{color:var(--ink);font-size:15px}
+@media(max-width:600px){.tc-nav .tc-home{display:none}.tc-foot-in{flex-direction:column;align-items:flex-start;gap:14px}}
+@media(max-width:400px){.tc-name{display:none}}
+</style>
+</head>
+<body>
+<div class="tc-mast"><div class="tc-mast-in">
+  <a class="tc-brand" href="https://thetestcell.substack.com"><img class="tc-logo" src="assets/tc-logo.png" alt="" width="257" height="185"><span class="tc-name">The Test Cell</span></a>
+  <nav class="tc-nav" aria-label="The Test Cell"><a class="tc-home" href="https://thetestcell.substack.com">Substack</a><a class="tc-sub" href="https://thetestcell.substack.com/subscribe">Subscribe</a><button id="theme" class="theme-btn" type="button" aria-pressed="false">Dark mode</button></nav>
+</div></div>
+
+<article>
+<div class="col">
+<h1>Why AI panels miss on uncommon answers, and how to fix it</h1>
+<p class="dek">I asked 500 AI twins of real human respondents about their money. Less common behaviors and events vanished until I changed how I asked the question.</p>
+<p class="byline">By <b>Andy Wiltshire</b> · December 2026</p>
+
+<p>Some financial experiences are uncommon but far from unheard of, e.g., taking out a payday loan, buying crypto, or being hit by credit card fraud or a scam.</p>
+<p>But when persona-defined AI twin respondents report on these uncommon items, they almost never claim to have had these experiences. For example, for fraud, around one in six humans reported it while fewer than one in a hundred twins did. While each twin’s answers are plausible and consistent with their persona on an individual level, the aggregate survey results miss, often badly, on unusual items.</p>
+<p>I wanted to understand why, and to experiment with a method of bringing these uncommon experiences back.</p>
+
+<h2>The setup</h2>
+<p>I selected a sample of 500 real people at random from the Federal Reserve’s 2025 <a href="https://www.federalreserve.gov/consumerscommunities/shed_data.htm">Survey of Household Economics and Decisionmaking</a> (SHED), a public survey of about 12,900 US adults. Then I created an AI twin for each of them.</p>
+<p>Each twin got a short persona based on its real person’s age, gender, region, metro vs. non-metro locale, household income, and household members. A richer persona version added six more details about the person, including financial stability, emergency savings, own vs. rent, education, job status, and retirement savings.</p>
+<p>The twins answered a set of ten survey questions in the same wording and format as the SHED study, measuring: having a bank account, buying money orders or cashing checks somewhere other than a bank, payday loans, credit card fraud, credit, buy now pay later (BNPL), and crypto.</p>
+</div>
+
+<figure class="wide" id="fig-persona">
+  <p class="fig-h">What each twin knew about its real person</p>
+  <div class="personas">
+    <div class="pcard"><h4>Core persona</h4><p class="psub">Every twin</p><ul class="chips"><li>Age</li><li>Gender</li><li>Region</li><li>Metro or non-metro</li><li>Household income</li><li>Household members</li></ul></div>
+    <div class="pcard rich"><h4>Rich persona</h4><p class="psub">The core six, plus</p><ul class="chips"><li>Financial stability</li><li>Emergency savings</li><li>Own or rent</li><li>Education</li><li>Job status</li><li>Retirement savings</li></ul></div>
+  </div>
+  <figcaption>Every detail comes from the real person’s own SHED answers.</figcaption>
+</figure>
+
+<div class="col">
+<p>I ran three models: Claude Sonnet, a frontier model, and two small open models that run on my laptop (Google’s Gemma and Alibaba’s qwen). Then I compared the twins’ responses to their human counterparts.</p>
+<p>For evaluation purposes, a “miss” was defined as a result more than 10 points off the real figure, or, for behaviors under 10%, less than half or more than double the real rate.</p>
+
+<h2>Why AI respondents miss</h2>
+<p>At an aggregate level, uncommon items all but disappear. Here are the <span class="rp">real people</span> next to <span class="tw">Sonnet’s richer twins</span>:</p>
+</div>
+
+<figure class="wide" id="fig-gap">
+  <p class="fig-h">Most of the uncommon behaviors fall to near zero among Sonnet’s twins</p>
+  <p class="fig-sub">Share who did each in the past year: 500 real people vs their AI twins (Claude Sonnet, rich personas, one answer per question)</p>
+  <div class="key"><span><i class="real"></i>Real people</span><span><i class="twin"></i>Sonnet twins</span><span><b class="zero">0%</b>No twin said yes</span></div>
+  <svg class="dots" role="img" aria-label="Dot chart comparing real people with Sonnet twins on seven behaviors"></svg>
+  <figcaption>Real people: SHED 2025, the same 500 respondents the twins were built from, weighted to the US adult population. Twins: Claude Sonnet, one answer per twin.</figcaption>
+</figure>
+
+<div class="col">
+<p>The other models yielded the same pattern. Overall, 34 of the 37 misses with a direction were under-reports rather than over-reports. This was true whether the core or rich persona was used.</p>
+<p>Upon examination, the reason is clear: each twin gives the single most likely answer for someone like its person. For example, the most likely answer to “did you take a payday loan?” is no, even among low-income people, where only about 13% did. Five hundred individually plausible answers from AI respondents add up to a sample where nobody takes payday loans.</p>
+<p>You can see the same effect when comparing humans directly with their AI twins. The match rate of 80 to 85% is ostensibly pretty good. But with the “lazy guess,” i.e., where every synthetic respondent gives the most common human response, the match rate is 84.8%. The twins, not surprisingly, were in effect using the lazy guess strategy. The human sample gave 125 different combinations of answers, while Sonnet’s 500 twins gave only 19.</p>
+
+<h2>Can it be fixed?</h2>
+<p>Vendors mostly try to fix this by anchoring their models to real survey data. They often train on large banks of past surveys, or start from a client’s own sample and expand on it. A <a href="https://arxiv.org/abs/2411.10109">Stanford-led study</a> went deeper and generated each twin from a two-hour interview with its human counterpart. I am limited by not having access to extensive human data, but I wanted to experiment with two feasible approaches to mitigate the issue:</p>
+<ol>
+<li><b>Invite variation:</b> Add one line in the prompt: “Real people don’t always fit their profile; some have unexpected circumstances.” This is the lowest-hanging fruit.</li>
+<li><b>Ask for a prediction:</b> Have each twin estimate the likelihood (0 to 100), then transform that into a yes/no answer. No outside data is needed, as the models independently generate the odds.</li>
+</ol>
+</div>
+
+<figure class="wide" id="fig-dice">
+  <p class="fig-h">Why likelihood succeeds where yes/no fails</p>
+  <p class="fig-sub">An illustration: 100 twins who estimated their likelihood of taking a payday loan at 5%</p>
+  <div class="dice-bar"><span>The right panel shows one roll of the dice.</span><button class="roll" type="button" id="roll">Roll again</button></div>
+  <div class="grids">
+    <div><h4>Ask each twin for one answer</h4><p class="cnt">0 <small>say yes</small></p><svg class="g1" role="img" aria-label="100 dots, none answering yes"></svg></div>
+    <div><h4>Ask for a prediction, then roll the dice</h4><p class="cnt y"><span id="dice-n">0</span> <small>say yes on this roll</small></p><svg class="g2" role="img" aria-label="100 dots, about five answering yes"></svg></div>
+  </div>
+  <div class="key" style="margin-top:12px"><span><i class="no"></i>Says no</span><span><i class="twin"></i>Says yes</span></div>
+  <figcaption>For each twin, a 5% chance means “no” is the most likely answer. When averaged, about 5 in 100 come up yes; any one roll can land a few above or below.</figcaption>
+</figure>
+
+<div class="col">
+<h2>What works (and what doesn’t)</h2>
+<p>The prompt inviting variation did nothing, as Sonnet’s twins still missed 8 of the 10 questions. The same held for the other models.</p>
+<p>But asking for the odds significantly changed <span class="tw">Sonnet’s results</span>, which improved from 8 misses across behaviors to 1.</p>
+</div>
+
+<figure class="wide" id="fig-fix">
+  <p class="fig-h">Asking for the odds yields almost no misses</p>
+  <p class="fig-sub">Share who did each in the past year: real people vs Sonnet’s twins (rich personas), by how the twins were asked</p>
+  <div class="seg" role="group" aria-label="How the twins were asked">
+    <button type="button" data-k="one" aria-pressed="false">One answer</button>
+    <button type="button" data-k="nice" aria-pressed="false">Invite variation</button>
+    <button type="button" data-k="odds" aria-pressed="true">Ask for a prediction</button>
+  </div>
+  <div class="key"><span><i class="real"></i>Real people</span><span><i class="twin"></i>Sonnet twins</span><span><b class="zero">0%</b>No twin said yes</span></div>
+  <svg class="dots" role="img" aria-label="Dot chart comparing real people with Sonnet twins on seven behaviors, for three ways of asking"></svg>
+  <p class="state-note" aria-live="polite"></p>
+  <figcaption>Real people: SHED 2025, the same 500 respondents, weighted. “Ask for a prediction” shows the average of the twins’ stated likelihoods, which is where the dice land on average; no survey figures went into the prompt or the dice.</figcaption>
+</figure>
+
+<div class="col">
+<p>So the models know the difference between rarity and non-existence. The single-answer format was just obscuring it.</p>
+<p>Importantly, it’s still true that each twin doesn’t actually know its human counterpart. I built a basic statistical model, trained on the other 12,400 people in the SHED sample, using exactly the same persona items. I then compared Sonnet’s results to the model predictions on uncommon items: for each behavior, how often does a real user get higher odds than a non-user? Note that a coin flip scores 50%.</p>
+<div id="fig-rank">
+<table>
+<thead><tr><th>Behavior</th><th class="n">Sonnet’s odds</th><th class="n">Basic statistical model</th></tr></thead>
+<tbody>
+<tr><td>Payday loan</td><td class="n son" data-v="90">90%</td><td class="n" data-v="92">92%</td></tr>
+<tr><td>No bank account</td><td class="n son" data-v="87">87%</td><td class="n" data-v="90">90%</td></tr>
+<tr><td>Money order outside a bank</td><td class="n son" data-v="78">78%</td><td class="n" data-v="79">79%</td></tr>
+<tr><td>Check cashed outside a bank</td><td class="n son" data-v="68">68%</td><td class="n" data-v="73">73%</td></tr>
+<tr><td>Crypto</td><td class="n son" data-v="68">68%</td><td class="n" data-v="72">72%</td></tr>
+<tr><td>Credit card fraud or scam</td><td class="n son" data-v="45">45%</td><td class="n" data-v="61">61%</td></tr>
+</tbody>
+</table>
+<p style="font-size:13px;color:var(--mute);margin-top:8px">Ranking score: how often a real user gets higher odds than a real non-user. 50% is a coin flip; 100% is perfect.</p>
+</div>
+<p>The results were illuminating: most items were a virtual tie, with Sonnet performing slightly worse than the model. It turns out that each twin knows about as much about its counterpart as a spreadsheet model does.</p>
+<p>The exception here was a relative failure on credit card fraud, where Sonnet pointed at the wrong people. In the full SHED survey, fraud roughly doubles with age, from about 10% of people under 35 to about 21% of those 55 and older. <span class="tw">Sonnet’s odds</span> went the other way, from 13% for the youngest group to 9% for those 75 and older.</p>
+</div>
+
+<figure class="wide" id="fig-age">
+  <p class="fig-h">Sonnet fails to predict how age influences fraud rates</p>
+  <p class="fig-sub">Credit card fraud or scam in the past year, by age</p>
+  <svg class="age" role="img" aria-label="Line chart: real fraud rates rise with age from 9.7% to about 21%; Sonnet's average odds fall from 13% to 9%"></svg>
+  <figcaption>Real people: the full SHED 2025 sample (12,934 respondents), weighted. Sonnet: the average stated chance among its 500 richer twins in each age group.</figcaption>
+</figure>
+
+<div class="col">
+<p>There are a few other important limitations. Realistic aggregates mean some uncommon answers land on the wrong people: Sonnet’s odds would pick out only about 10 to 18% of the real users of each rare behavior, a limit the statistical model shares. Also, the fix only worked for Sonnet, as Gemma’s odds stayed too low (3 misses), and qwen’s went far too high (6 misses; it put money orders at 32%, against a real 9%).</p>
+
+<h2>What a buyer should ask</h2>
+<ol>
+<li><b>Does each twin give one answer, or work from probabilities?</b> One answer per twin will minimize or negate the uncommon behaviors, even with a frontier model.</li>
+<li><b>What’s the most relevant published data and does it include my behaviors?</b> Sonnet’s likelihood predictions may rely on widely published figures. The prediction method may not work when such figures are unavailable.</li>
+<li><b>How is accuracy gauged and validated?</b> There are at least three ways of measuring accuracy: matching totals, matching individual answers, and improving on the lazy guess.</li>
+<li><b>Can an AI twin sample predict anything beyond a model on your own data?</b> Running a statistical model on your data is fast, informative, and relatively cheap, especially when aided by a frontier model.</li>
+<li><b>Which model is underneath AI respondents?</b> The fix worked for Sonnet, a frontier model, and failed for two small ones.</li>
+</ol>
+
+<h2>Verdict</h2>
+<p>AI twins won’t affirmatively respond to rare items in a representative way when asked about them the same way that human respondents are. But they’re aware of the relative rarity of each individual item and can even produce good estimates of their frequency among the population.</p>
+<p>While each twin can’t accurately project its human counterpart’s rare experiences based purely on its persona any better than a statistical model, their knowledge of population-level data allows for accurate sample statistics.</p>
+<p>So when buying synthetic respondents, it’s important to understand what their behaviors appear to represent vs. what they actually “know” about their human twins.</p>
+
+<h2>How I did this</h2>
+<ul class="method">
+<li><b>Data:</b> the Federal Reserve’s SHED 2025 public file (12,934 respondents). 500 drawn at random with a fixed seed. All shares use the survey’s population weights. Each twin is compared with its own real person. Scoring against the full survey instead gives the same conclusions.</li>
+<li><b>Questions:</b> ten SHED items in SHED’s wording and order, with “and/or your spouse or partner” added for people who live with one, as the survey does. One independent call per twin.</li>
+<li><b>Models:</b> Claude Sonnet through Claude Code’s non-interactive mode (tools off, a one-line neutral system prompt). Gemma 4 E4B and qwen3.5 9B through Ollama on my laptop (temperature 1.0, fixed seeds).</li>
+<li><b>Conditions:</b> core and rich personas with single answers; rich personas with “invite variation”; rich personas with a likelihood prediction. 500 twins per model per condition.</li>
+<li><b>Statistical model:</b> a logistic regression (scikit-learn defaults) trained on the other 12,434 respondents with survey weights, using the twins’ facts.</li>
+<li><b>Ranking score:</b> the share of all user and non-user pairs in which the real user gets the higher odds (known as AUC). With only 21 to 40 real users per rare behavior, differences of a few points are within noise.</li>
+<li><b>Caveats:</b> the real figures are what people reported, not audited facts. Sonnet may know these rates from published statistics.</li>
+<li><b>Code, prompts and raw outputs:</b> <a href="https://github.com/ambilixer/02-rare-answers">on GitHub</a>.</li>
+</ul>
+<p class="disc"><i>Claude Sonnet is also one of the three models tested here.</i></p>
+</div>
+</article>
+
+<footer class="tc-foot"><div class="tc-foot-in">
+  <a href="https://thetestcell.substack.com" aria-label="The Test Cell on Substack"><img class="tc-logo" src="assets/tc-logo.png" alt="The Test Cell" width="257" height="185"></a>
+  <div>
+    <p class="tc-by"><b>The Test Cell</b> by Andy Wiltshire</p>
+    <p>Experiments, code and visuals built with AI assistance (Claude, made by Anthropic); design, analysis and opinions are mine.</p>
+    <p>Code: <a href="https://github.com/ambilixer/02-rare-answers/blob/main/LICENSE">MIT</a> · Text, charts and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/ambilixer/02-rare-answers">Data and code on GitHub</a></p>
+  </div>
+</div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+const fmt = v => (v < 0.05 ? "0" : v.toFixed(1)) + "%";
+
+// Real = the same 500 SHED respondents, weighted. Twins = Claude Sonnet, richer profiles.
+// one = single answers (exp 02); nice = single answers + "ask nicely" line; odds = weighted average stated chance (exp 02b)
+const ITEMS = [
+  {name:"Card fraud or scam",          real:16.35, one:0.00, nice:0.00, odds:12.52},
+  {name:"Buy now, pay later",          real:15.24, one:8.48, nice:7.32, odds:15.74},
+  {name:"No bank account",             real: 8.97, one:0.43, nice:0.43, odds: 6.60},
+  {name:"Money order, not at a bank",  real: 8.60, one:0.30, nice:0.31, odds: 8.26},
+  {name:"Crypto",                      real: 6.76, one:0.00, nice:0.00, odds: 9.73},
+  {name:"Check cashed, not at a bank", real: 5.70, one:0.42, nice:0.14, odds: 7.68},
+  {name:"Payday loan",                 real: 4.80, one:0.00, nice:0.00, odds: 4.40}
+];
+const NOTES = {
+  one:  "<b>One answer.</b> Six of the seven behaviors land at or near zero. Only buy now, pay later keeps a real share, a little over half the true rate.",
+  nice: "<b>Invite variation.</b> One added line about unexpected circumstances. The twins’ answers barely move.",
+  odds: "<b>Ask for a prediction.</b> Every behavior lands within four points of the real share, and none counts as a miss. No survey figures went in."
+};
+
+// Motion: each chart fades in once about a third of it is on screen, then builds once.
+// Reduced motion or no IntersectionObserver: charts start in their final state.
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
+const wait = ms => new Promise(r => setTimeout(r, STILL ? 0 : ms));
+function onReveal(fig, fn){
+  if(STILL){ fn(); return; }
+  fig.classList.add("reveal");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(!e.isIntersecting || e.intersectionRatio < 0.35) return;
+    io.disconnect(); fig.classList.add("in"); fn();
+  }), {threshold:[0, 0.35, 0.6]});
+  io.observe(fig);
+}
+
+// ---- dot chart: one row per behavior, real (hollow) vs twins (orange) ----
+// start: where the orange dots sit before the build (null = hidden on top of the real dot)
+function dotChart(svg, start){
+  const st = {cur: ITEMS.map(d => start ? d[start] : d.real), shown: !!start, raf: 0};
+  function layout(){
+    const W = svg.clientWidth || 700, narrow = W < 520;
+    const labW = narrow ? 8 : 196, valW = narrow ? 58 : 72, rowH = narrow ? 58 : 46, top = 26;
+    const x0 = labW, x1 = W - valW, max = 20;
+    const X = v => x0 + (x1 - x0) * Math.min(v, max) / max;
+    const H = top + rowH * ITEMS.length + 4;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.innerHTML = "";
+    [0,5,10,15,20].forEach(t => {
+      el("line", {x1:X(t), x2:X(t), y1:top-6, y2:H, class:"grid"}, svg);
+      const tx = el("text", {x:X(t), y:top-12, "text-anchor":"middle", class:"tick"}, svg); tx.textContent = t + "%";
+    });
+    const twinHead = el("text", {x:W, y:top-12, "text-anchor":"end", class:"tick"}, svg); twinHead.textContent = "Twins";
+    st.rows = ITEMS.map((d, i) => {
+      const y = top + rowH * i + rowH / 2 + (narrow ? 9 : 0);
+      if(narrow){
+        const nm = el("text", {x:0, y:y - 15, "font-size":13.5, "font-weight":500}, svg); nm.textContent = d.name;
+        const rl = el("tspan", {class:"m", "font-weight":400, "font-size":12.5}, nm); rl.textContent = "  Real " + fmt(d.real);
+      } else {
+        const nm = el("text", {x:0, y:y - 3, "font-size":14.5, "font-weight":500}, svg); nm.textContent = d.name;
+        const rl = el("text", {x:0, y:y + 14, "font-size":13, class:"m"}, svg); rl.textContent = "Real " + fmt(d.real);
+      }
+      const link = el("line", {y1:y, y2:y, stroke:"var(--track)", "stroke-width":2, "stroke-opacity":.45}, svg);
+      const tw = el("circle", {cy:y, r:6.5, fill:"var(--son)", class:"fade"}, svg);
+      el("circle", {cx:X(d.real), cy:y, r:6.5, fill:"var(--bg)", stroke:"var(--ink)", "stroke-width":2}, svg);
+      const pill = el("rect", {x:W - 38, y:y - 11, width:38, height:22, rx:11, fill:"var(--pill)", class:"fade"}, svg);
+      const tv = el("text", {x:W, y:y + 5, "text-anchor":"end", "font-size":14, "font-weight":700, fill:"var(--son)", class:"fade"}, svg);
+      return {link, tw, tv, pill, d};
+    });
+    st.X = X; st.W = W; show(st.shown);
+  }
+  function show(on){
+    st.shown = on;
+    st.rows.forEach((r, i) => { r.tw.style.transitionDelay = r.tv.style.transitionDelay = on ? i * 60 + "ms" : "0ms"; r.tw.classList.toggle("off", !on); r.tv.classList.toggle("off", !on); });
+    paint();
+  }
+  function paint(){
+    st.rows.forEach((r, i) => {
+      const v = st.cur[i], a = st.X(r.d.real), b = st.X(v);
+      r.link.setAttribute("x1", Math.min(a, b)); r.link.setAttribute("x2", Math.max(a, b));
+      r.tw.setAttribute("cx", b);
+      const zero = v < 0.05;
+      r.tv.textContent = fmt(v);
+      r.tv.setAttribute("x", zero ? st.W - 8 : st.W);
+      r.tv.setAttribute("fill", zero ? "var(--pill-ink)" : "var(--son)");
+      r.pill.classList.toggle("off", !(zero && st.shown));
+    });
+  }
+  // rows move one after another, top to bottom
+  st.go = function(k, stagger){
+    const from = st.cur.slice(), to = ITEMS.map(d => d[k]);
+    cancelAnimationFrame(st.raf);
+    const t0 = performance.now(), dur = STILL ? 0 : 800, lag = STILL ? 0 : (stagger || 0);
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const step = now => {
+      let done = true;
+      st.cur = from.map((f, i) => {
+        const t = dur ? Math.max(0, Math.min(1, (now - t0 - i * lag) / dur)) : 1;
+        if(t < 1) done = false;
+        return f + (to[i] - f) * ease(t);
+      });
+      paint();
+      if(!done) st.raf = requestAnimationFrame(step);
+    };
+    st.raf = requestAnimationFrame(step);
+  };
+  st.show = show;
+  new ResizeObserver(() => layout()).observe(svg);
+  layout();
+  return st;
+}
+
+// figure 1: real dots first; orange dots appear on top of them, then slide out to where the twins land
+const gap = dotChart($("#fig-gap svg.dots"), STILL ? "one" : null);
+onReveal($("#fig-gap"), async () => { if(STILL) return; await wait(450); gap.show(true); await wait(350); gap.go("one", 110); });
+
+// figure 3: starts at "one answer", then moves on its own to "ask for a prediction"; the toggle works throughout
+const fix = dotChart($("#fig-fix svg.dots"), STILL ? "odds" : "one");
+const note = $("#fig-fix .state-note"), segBtns = [...document.querySelectorAll("#fig-fix .seg button")];
+let touched = false;
+function pick(k, stagger){
+  segBtns.forEach(o => o.setAttribute("aria-pressed", o.dataset.k === k));
+  fix.go(k, stagger); note.innerHTML = NOTES[k];
+}
+segBtns.forEach(o => o.setAttribute("aria-pressed", o.dataset.k === (STILL ? "odds" : "one")));
+note.innerHTML = NOTES[STILL ? "odds" : "one"];
+segBtns.forEach(b => b.addEventListener("click", () => { touched = true; pick(b.dataset.k, 0); }));
+onReveal($("#fig-fix"), async () => { if(STILL) return; await wait(500); if(!touched) pick("odds", 110); });
+
+// ---- dice illustration: 10 x 10 grids ----
+const DICE = {built: STILL, yes: new Set([13, 37, 52, 76, 98]), lit: STILL ? 5 : 0, run: 0};
+function grid(svg, yes, lit, appear){
+  const W = svg.clientWidth || 300, gap = W / 10, r = Math.min(gap * 0.36, 11);
+  svg.setAttribute("viewBox", `0 0 ${W} ${W}`); svg.setAttribute("height", W); svg.innerHTML = "";
+  const order = [...yes];
+  for(let i = 0; i < 100; i++){
+    const on = order.indexOf(i) > -1 && order.indexOf(i) < lit;
+    const c = el("circle", {cx: gap * (i % 10) + gap / 2, cy: gap * Math.floor(i / 10) + gap / 2, r, fill: on ? "var(--son)" : "var(--no)", class:"fade", "data-i":i}, svg);
+    if(!DICE.built){ c.classList.add("off"); }
+    if(appear){ c.style.transitionDelay = Math.floor(i / 10) * 45 + "ms"; }
+  }
+}
+function drawGrids(appear){
+  grid($("#fig-dice svg.g1"), new Set(), 0, appear);
+  grid($("#fig-dice svg.g2"), DICE.yes, DICE.lit, appear);
+  $("#dice-n").textContent = DICE.lit;
+}
+async function lightUp(gapMs){
+  const run = ++DICE.run, svg = $("#fig-dice svg.g2");
+  for(const i of DICE.yes){
+    await wait(gapMs); if(run !== DICE.run) return;
+    DICE.lit++; $("#dice-n").textContent = DICE.lit;
+    const c = svg.querySelector(`[data-i="${i}"]`); if(c) c.setAttribute("fill", "var(--son)");
+  }
+}
+onReveal($("#fig-dice"), async () => {
+  if(STILL) return;
+  drawGrids(true);
+  await wait(30); DICE.built = true;
+  document.querySelectorAll("#fig-dice circle.fade").forEach(c => c.classList.remove("off"));
+  await wait(700); lightUp(320);
+});
+$("#roll").addEventListener("click", () => {
+  DICE.run++; DICE.yes = new Set(); DICE.lit = 0; DICE.built = true;
+  for(let i = 0; i < 100; i++) if(Math.random() < 0.05) DICE.yes.add(i);
+  drawGrids(false);
+  if(STILL){ DICE.lit = DICE.yes.size; drawGrids(false); } else lightUp(140);
+});
+new ResizeObserver(() => drawGrids(false)).observe($("#fig-dice .grids"));
+
+// ---- fraud by age: two short lines, labelled directly; real draws first, then Sonnet ----
+const AGE = ["18 to 34", "35 to 54", "55 to 74", "75+"];
+const REAL_AGE = [9.7, 13.9, 21.4, 21.0], SON_AGE = [13.0, 13.9, 11.5, 9.3];
+let ageDrawn = STILL;   // set when the chart is revealed; later redraws (resize, theme) draw it whole
+function ageChart(animate){
+  const svg = $("#fig-age svg"), W = svg.clientWidth || 700, narrow = W < 520;
+  const padL = 34, padR = narrow ? 92 : 124, top = 14, H = narrow ? 260 : 300, bot = 34;
+  const inL = 36, X = i => padL + inL + (W - padL - inL - padR) * i / 3, Y = v => top + (H - top - bot) * (1 - v / 25);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.innerHTML = "";
+  [0,5,10,15,20,25].forEach(t => {
+    el("line", {x1:padL, x2:W - padR + 8, y1:Y(t), y2:Y(t), class: t ? "grid" : "base"}, svg);
+    const tx = el("text", {x:padL - 8, y:Y(t) + 4, "text-anchor":"end", class:"tick"}, svg); tx.textContent = t + (t === 25 ? "%" : "");
+  });
+  AGE.forEach((a, i) => { const tx = el("text", {x:X(i), y:H - 10, "text-anchor":"middle", class:"tick"}, svg); tx.textContent = a; });
+  function line(vals, other, color, filled, label, first, delay){
+    const pl = el("polyline", {points: vals.map((v, i) => X(i) + "," + Y(v)).join(" "), fill:"none", stroke:color, "stroke-width":2.5, "stroke-linejoin":"round"}, svg);
+    const marks = el("g", {class:"fade"}, svg);
+    vals.forEach((v, i) => {
+      el("circle", {cx:X(i), cy:Y(v), r:5, fill: filled ? color : "var(--bg)", stroke:color, "stroke-width":2}, marks);
+      if(v === other[i]){
+        if(first){ const t = el("text", {x:X(i) - 7, y:Y(v) - 13, "text-anchor":"end", "font-size":12.5, fill:"var(--ink)", "font-weight":600}, marks); t.textContent = v.toFixed(1) + "%"; }
+        return;
+      }
+      const above = v > other[i];
+      const t = el("text", {x:X(i), y:Y(v) + (above ? -11 : 20), "text-anchor":"middle", "font-size":12.5, fill:color, "font-weight":600}, marks); t.textContent = v.toFixed(1) + "%";
+    });
+    const end = el("text", {x:X(3) + 14, y:Y(vals[3]) + 5, "font-size":13.5, "font-weight":700, fill:color}, marks); end.textContent = label;
+    if(animate || !ageDrawn){
+      const len = pl.getTotalLength();
+      pl.style.strokeDasharray = len; pl.style.strokeDashoffset = len; marks.classList.add("off");
+      if(animate){
+        pl.getBoundingClientRect();
+        pl.style.transition = `stroke-dashoffset 900ms cubic-bezier(.3,.7,.3,1) ${delay}ms`; pl.style.strokeDashoffset = 0;
+        marks.style.transitionDelay = delay + 800 + "ms"; requestAnimationFrame(() => marks.classList.remove("off"));
+      }
+    }
+  }
+  line(REAL_AGE, SON_AGE, "var(--ink)", false, "Real people", true, 0);
+  line(SON_AGE, REAL_AGE, "var(--son)", true, narrow ? "Sonnet" : "Sonnet’s odds", false, 900);
+}
+new ResizeObserver(() => ageChart(false)).observe($("#fig-age svg"));
+onReveal($("#fig-age"), () => { if(!STILL){ ageDrawn = true; ageChart(true); } });
+
+// ---- personas: chips appear core first, then the rich extras ----
+{
+  const chips = [...document.querySelectorAll("#fig-persona .chips li")];
+  if(!STILL) chips.forEach(c => c.classList.add("off"));
+  onReveal($("#fig-persona"), () => { if(STILL) return; chips.forEach((c, i) => { c.style.transitionDelay = (i * 90 + (i >= 6 ? 250 : 0)) + "ms"; c.classList.remove("off"); }); });
+}
+
+// ---- ranking table: scores count up from 0% ----
+{
+  const cells = [...document.querySelectorAll("#fig-rank td[data-v]")];
+  if(!STILL) cells.forEach(c => c.textContent = "0%");
+  onReveal($("#fig-rank"), () => {
+    if(STILL) return;
+    const t0 = performance.now(), dur = 1100;
+    const step = now => {
+      let done = true;
+      cells.forEach((c, i) => {
+        const row = Math.floor(i / 2), t = Math.max(0, Math.min(1, (now - t0 - row * 90) / dur));
+        if(t < 1) done = false;
+        c.textContent = Math.round(+c.dataset.v * (1 - Math.pow(1 - t, 3))) + "%";
+      });
+      if(!done) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+// ---- light / dark toggle; the choice is remembered in this browser when storage is available ----
+const root = document.documentElement, tbtn = $("#theme");
+function setTheme(t){ root.dataset.theme = t; root.style.colorScheme = t; }
+function effTheme(){ return root.style.colorScheme || root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+function syncBtn(){ const t = effTheme(); tbtn.textContent = t === "dark" ? "Light mode" : "Dark mode"; tbtn.setAttribute("aria-pressed", t === "dark"); }
+try{ const saved = localStorage.getItem("tc-theme"); if(saved === "light" || saved === "dark") setTheme(saved); }catch(e){}
+tbtn.addEventListener("click", () => { const t = effTheme() === "dark" ? "light" : "dark"; setTheme(t); try{ localStorage.setItem("tc-theme", t); }catch(e){} syncBtn(); });
+syncBtn();
+</script>
+</body>
+</html>

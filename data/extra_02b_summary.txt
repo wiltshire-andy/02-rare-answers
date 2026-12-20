@@ -1,0 +1,15 @@
+1. Ranking score: AI odds minus yardstick, in points, with 95% bootstrap interval
+  sonnet: BK1 87 vs 90 (-3, -5 to -1); BK2_a 78 vs 79 (-1, -3 to +2); BK2_b 68 vs 73 (-5, -10 to -0); BK2_c 90 vs 92 (-2, -6 to +1); S16_a 68 vs 72 (-4, -9 to +2); BK47_a 45 vs 61 (-16, -25 to -5)
+  gemma: BK1 71 vs 90 (-19, -28 to -11); BK2_a 63 vs 79 (-15, -23 to -8); BK2_b 65 vs 73 (-8, -18 to +2); BK2_c 89 vs 92 (-4, -9 to +1); S16_a 63 vs 72 (-9, -18 to -1); BK47_a 43 vs 61 (-18, -27 to -9)
+  qwen: BK1 75 vs 90 (-15, -22 to -7); BK2_a 65 vs 79 (-14, -20 to -7); BK2_b 69 vs 73 (-4, -15 to +8); BK2_c 86 vs 92 (-6, -11 to -1); S16_a 49 vs 72 (-23, -35 to -10); BK47_a 49 vs 61 (-12, -22 to -3)
+
+2. Card fraud by age: real % (full SHED sample, weighted) vs average stated odds
+  real:   18-34 9.7, 35-54 13.9, 55-74 21.4, 75+ 21.0
+  sonnet: 18-34 13.0, 35-54 13.9, 55-74 11.5, 75+ 9.3
+  gemma: 18-34 12.5, 35-54 11.9, 55-74 10.6, 75+ 11.1
+  qwen: 18-34 10.3, 35-54 14.3, 55-74 10.4, 75+ 11.3
+
+3. Money order odds by B2 (Finding it difficult to get by / Just getting by / Doing okay / Living comfortably)
+  sonnet: average 13.9 / 12.4 / 6.9 / 4.8; 50% or more: 0% / 0% / 0% / 0%
+  gemma: average 9.6 / 8.2 / 6.3 / 5.3; 50% or more: 0% / 0% / 0% / 0%
+  qwen: average 54.1 / 45.3 / 32.3 / 19.1; 50% or more: 52% / 41% / 29% / 13%

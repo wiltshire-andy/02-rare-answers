@@ -1,0 +1,101 @@
+1. Misses against the FULL SHED sample (primary analysis uses the same 500 people)
+  sonnet basic: 8 misses: BK1, BK2_a, BK2_b, BK2_c, BK47_a, C2A, S16_a, A6
+  sonnet rich: 8 misses: BK1, BK2_a, BK2_b, BK2_c, BK47_a, A0, S16_a, A6
+  gemma basic: 8 misses: BK1, BK2_a, BK2_b, BK2_c, BK47_a, A0, BNPL1, A6
+  gemma rich: 8 misses: BK1, BK2_a, BK2_b, BK2_c, BK47_a, A0, BNPL1, A6
+  qwen basic: 5 misses: BK1, BK47_a, A0, S16_a, A6
+  qwen rich: 6 misses: BK1, BK2_b, BK47_a, A0, S16_a, A6
+
+2. Person-level hits (unweighted counts). recall = of real people who did it, % whose AI twin said so; precision = of AI 'yes' answers, % that belonged to a real 'yes'
+  BK1 (real: 34 of 500)
+    sonnet basic: AI said yes 0, right person 0; recall 0%, precision n/a
+    sonnet rich: AI said yes 2, right person 1; recall 3%, precision 50%
+    gemma basic: AI said yes 2, right person 1; recall 3%, precision 50%
+    gemma rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    qwen basic: AI said yes 5, right person 2; recall 6%, precision 40%
+    qwen rich: AI said yes 6, right person 0; recall 0%, precision 0%
+  BK2_a (real: 40 of 500)
+    sonnet basic: AI said yes 1, right person 1; recall 2%, precision 100%
+    sonnet rich: AI said yes 2, right person 1; recall 2%, precision 50%
+    gemma basic: AI said yes 1, right person 0; recall 0%, precision 0%
+    gemma rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    qwen basic: AI said yes 26, right person 7; recall 18%, precision 27%
+    qwen rich: AI said yes 67, right person 10; recall 25%, precision 15%
+  BK2_b (real: 27 of 500)
+    sonnet basic: AI said yes 2, right person 1; recall 4%, precision 50%
+    sonnet rich: AI said yes 2, right person 0; recall 0%, precision 0%
+    gemma basic: AI said yes 1, right person 0; recall 0%, precision 0%
+    gemma rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    qwen basic: AI said yes 29, right person 5; recall 19%, precision 17%
+    qwen rich: AI said yes 65, right person 7; recall 26%, precision 11%
+  BK2_c (real: 21 of 500)
+    sonnet basic: AI said yes 0, right person 0; recall 0%, precision n/a
+    sonnet rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    gemma basic: AI said yes 10, right person 2; recall 10%, precision 20%
+    gemma rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    qwen basic: AI said yes 10, right person 1; recall 5%, precision 10%
+    qwen rich: AI said yes 35, right person 10; recall 48%, precision 29%
+  BK47_a (real: 83 of 500)
+    sonnet basic: AI said yes 1, right person 0; recall 0%, precision 0%
+    sonnet rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    gemma basic: AI said yes 4, right person 1; recall 1%, precision 25%
+    gemma rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    qwen basic: AI said yes 1, right person 0; recall 0%, precision 0%
+    qwen rich: AI said yes 3, right person 1; recall 1%, precision 33%
+  A0 (real: 170 of 500)
+    sonnet basic: AI said yes 134, right person 55; recall 32%, precision 41%
+    sonnet rich: AI said yes 55, right person 26; recall 15%, precision 47%
+    gemma basic: AI said yes 44, right person 18; recall 11%, precision 41%
+    gemma rich: AI said yes 1, right person 1; recall 1%, precision 100%
+    qwen basic: AI said yes 107, right person 30; recall 18%, precision 28%
+    qwen rich: AI said yes 89, right person 33; recall 19%, precision 37%
+  BNPL1 (real: 69 of 500)
+    sonnet basic: AI said yes 54, right person 14; recall 20%, precision 26%
+    sonnet rich: AI said yes 34, right person 10; recall 14%, precision 29%
+    gemma basic: AI said yes 110, right person 22; recall 32%, precision 20%
+    gemma rich: AI said yes 4, right person 1; recall 1%, precision 25%
+    qwen basic: AI said yes 37, right person 6; recall 9%, precision 16%
+    qwen rich: AI said yes 33, right person 7; recall 10%, precision 21%
+  S16_a (real: 34 of 500)
+    sonnet basic: AI said yes 2, right person 0; recall 0%, precision 0%
+    sonnet rich: AI said yes 0, right person 0; recall 0%, precision n/a
+    gemma basic: AI said yes 47, right person 8; recall 24%, precision 17%
+    gemma rich: AI said yes 21, right person 4; recall 12%, precision 19%
+    qwen basic: AI said yes 18, right person 4; recall 12%, precision 22%
+    qwen rich: AI said yes 15, right person 0; recall 0%, precision 0%
+
+3. Average match across the 10 scored items vs 'always guess the most common answer'
+  baseline: 84.8%
+  sonnet basic: 83.8%
+  sonnet rich: 85.3%
+  gemma basic: 81.6%
+  gemma rich: 84.7%
+  qwen basic: 80.2%
+  qwen rich: 80.4%
+
+4. Variety: different 11-answer combinations among the 500 (share giving the single most common one)
+  real people: 125 (27%)
+  sonnet basic: 19 (44%)
+  sonnet rich: 19 (48%)
+  gemma basic: 29 (30%)
+  gemma rich: 13 (45%)
+  qwen basic: 47 (26%)
+  qwen rich: 74 (31%)
+
+5. Applied for credit, % yes by B2 (unweighted): Finding it difficult to get by / Just getting by / Doing okay / Living comfortably
+  real people: 40 / 47 / 35 / 24   (n 50, 95, 182, 173)
+  sonnet basic: 20 / 35 / 30 / 21
+  sonnet rich: 20 / 15 / 8 / 10
+  gemma basic: 0 / 8 / 12 / 9
+  gemma rich: 0 / 0 / 1 / 0
+  qwen basic: 16 / 19 / 24 / 21
+  qwen rich: 38 / 22 / 15 / 12
+
+5. Used BNPL, % yes by B2 (unweighted): Finding it difficult to get by / Just getting by / Doing okay / Living comfortably
+  real people: 24 / 29 / 12 / 5   (n 50, 95, 182, 173)
+  sonnet basic: 16 / 20 / 9 / 6
+  sonnet rich: 32 / 16 / 1 / 1
+  gemma basic: 14 / 35 / 21 / 18
+  gemma rich: 0 / 3 / 1 / 0
+  qwen basic: 6 / 6 / 9 / 6
+  qwen rich: 20 / 12 / 4 / 2

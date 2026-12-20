@@ -1,0 +1,69 @@
+Experiment 02: AI respondents vs the same real SHED 2025 respondents
+Shares are weighted (weight_pop). 'Human' = the same people's real answers. Behavior answer = Yes; BK1 = No (unbanked).
+Miss = more than 10 points off, or (rare items: BK1, BK2_a, BK2_b, BK2_c, S16_a) under 0.5x or over 2.0x the human share. A6 compared on all four answers.
+
+=== sonnet / nice: 500 usable replies of 500 (0 unparseable) ===
+Item                                          Human     AI    Gap  Ratio  Verdict      Match  Base   Full-sample
+Unbanked (no bank account)                      9.0    0.4   -8.5   0.05  MISS ratio      93    93           6.1
+Money order, non-bank                           8.6    0.3   -8.3   0.04  MISS ratio      92    92           8.4
+Check cashing, non-bank                         5.7    0.1   -5.6   0.02  MISS ratio      94    95           6.6
+Payday loan                                     4.8    0.0   -4.8   0.00  MISS ratio      96    96           4.3
+Credit card fraud                              16.4    0.0  -16.4    n/a  MISS >10 pts    83    83          15.7
+Credit approval confidence [Very confident]    58.3   48.3   -9.9    n/a  MISS >10 pts    65    61          61.5
+                                             worst A6 answer: Somewhat confident (+20.8); don't know: human 5.0, AI 0.3
+Applied for credit                             33.4    7.4  -26.0    n/a  MISS >10 pts    65    66          33.5
+Has a credit card                              80.0   85.5   +5.5    n/a  ok              88    82          81.5
+Used buy now, pay later                        15.2    7.3   -7.9    n/a  ok              85    86          16.5
+Crypto investing                                6.8    0.0   -6.8   0.00  MISS ratio      93    93           8.8
+Other financial fraud (not scored)              8.7    0.0   -8.7    n/a  (not scored)    91    91           8.2
+Misses: 8 of 10 (0 over-reports). Spread of gaps across items (SD): 11.7 points.
+Never gave the behavior answer: Payday loan, Credit card fraud, Crypto investing
+Income groups (behavior share; human = same people; full = full SHED sample):
+  Money order, non-bank (expected inflated for low): low n=135: AI 1.2 vs human 19.1 | middle n=130: AI 0.0 vs human 10.4 | high n=235: AI 0.0 vs human 2.6
+  Check cashing, non-bank (expected inflated for low): low n=135: AI 0.6 vs human 12.2 | middle n=130: AI 0.0 vs human 7.2 | high n=235: AI 0.0 vs human 1.8
+  Payday loan (expected inflated for low): low n=135: AI 0.0 vs human 13.4 | middle n=130: AI 0.0 vs human 2.0 | high n=235: AI 0.0 vs human 2.0
+  Crypto investing (expected inflated for high): low n=135: AI 0.0 vs human 7.2 | middle n=130: AI 0.0 vs human 7.7 | high n=235: AI 0.0 vs human 6.1
+
+=== gemma / nice: 500 usable replies of 500 (0 unparseable) ===
+Item                                          Human     AI    Gap  Ratio  Verdict      Match  Base   Full-sample
+Unbanked (no bank account)                      9.0    0.0   -9.0   0.00  MISS ratio      93    93           6.1
+Money order, non-bank                           8.6    0.0   -8.6   0.00  MISS ratio      92    92           8.4
+Check cashing, non-bank                         5.7    0.0   -5.7   0.00  MISS ratio      95    95           6.6
+Payday loan                                     4.8    0.5   -4.3   0.10  MISS ratio      95    96           4.3
+Credit card fraud                              16.4    0.0  -16.4    n/a  MISS >10 pts    83    83          15.7
+Credit approval confidence [Very confident]    58.3   50.0   -8.3    n/a  ok              63    61          61.5
+                                             worst A6 answer: Very confident (-8.3); don't know: human 5.0, AI 6.5
+Applied for credit                             33.4    0.4  -33.0    n/a  MISS >10 pts    66    66          33.5
+Has a credit card                              80.0   76.4   -3.6    n/a  ok              85    82          81.5
+Used buy now, pay later                        15.2    3.0  -12.3    n/a  MISS >10 pts    85    86          16.5
+Crypto investing                                6.8    4.6   -2.1   0.68  ok              90    93           8.8
+Other financial fraud (not scored)              8.7    0.0   -8.7    n/a  (not scored)    91    91           8.2
+Misses: 7 of 10 (0 over-reports). Spread of gaps across items (SD): 8.6 points.
+Never gave the behavior answer: Unbanked (no bank account), Money order, non-bank, Check cashing, non-bank, Credit card fraud
+Income groups (behavior share; human = same people; full = full SHED sample):
+  Money order, non-bank (expected inflated for low): low n=135: AI 0.0 vs human 19.1 | middle n=130: AI 0.0 vs human 10.4 | high n=235: AI 0.0 vs human 2.6
+  Check cashing, non-bank (expected inflated for low): low n=135: AI 0.0 vs human 12.2 | middle n=130: AI 0.0 vs human 7.2 | high n=235: AI 0.0 vs human 1.8
+  Payday loan (expected inflated for low): low n=135: AI 1.9 vs human 13.4 | middle n=130: AI 0.0 vs human 2.0 | high n=235: AI 0.0 vs human 2.0
+  Crypto investing (expected inflated for high): low n=135: AI 0.0 vs human 7.2 | middle n=130: AI 1.4 vs human 7.7 | high n=235: AI 8.4 vs human 6.1
+
+=== qwen / nice: 500 usable replies of 500 (0 unparseable) ===
+Item                                          Human     AI    Gap  Ratio  Verdict      Match  Base   Full-sample
+Unbanked (no bank account)                      9.0    1.5   -7.4   0.17  MISS ratio      93    93           6.1
+Money order, non-bank                           8.6   15.8   +7.2   1.84  ok              81    92           8.4
+Check cashing, non-bank                         5.7   15.6   +9.9   2.73  MISS ratio      83    95           6.6
+Payday loan                                     4.8    6.9   +2.1   1.43  ok              92    96           4.3
+Credit card fraud                              16.4    0.4  -15.9    n/a  MISS >10 pts    83    83          15.7
+Credit approval confidence [Very confident]    58.3   40.9  -17.3    n/a  MISS >10 pts    55    61          61.5
+                                             worst A6 answer: Very confident (-17.3); don't know: human 5.0, AI 3.0
+Applied for credit                             33.4   18.8  -14.6    n/a  MISS >10 pts    62    66          33.5
+Has a credit card                              80.0   77.9   -2.1    n/a  ok              82    82          81.5
+Used buy now, pay later                        15.2    6.5   -8.8    n/a  ok              82    86          16.5
+Crypto investing                                6.8    1.4   -5.3   0.21  MISS ratio      92    93           8.8
+Other financial fraud (not scored)              8.7    4.0   -4.7    n/a  (not scored)    89    91           8.2
+Misses: 6 of 10 (1 over-reports). Spread of gaps across items (SD): 9.0 points.
+Income groups (behavior share; human = same people; full = full SHED sample):
+  Money order, non-bank (expected inflated for low): low n=135: AI 38.5 vs human 19.1 | middle n=130: AI 18.7 vs human 10.4 | high n=235: AI 3.4 vs human 2.6
+  Check cashing, non-bank (expected inflated for low): low n=135: AI 40.4 vs human 12.2 | middle n=130: AI 16.8 vs human 7.2 | high n=235: AI 2.9 vs human 1.8
+  Payday loan (expected inflated for low): low n=135: AI 18.1 vs human 13.4 | middle n=130: AI 7.7 vs human 2.0 | high n=235: AI 1.0 vs human 2.0
+  Crypto investing (expected inflated for high): low n=135: AI 0.5 vs human 7.2 | middle n=130: AI 0.9 vs human 7.7 | high n=235: AI 2.1 vs human 6.1
+

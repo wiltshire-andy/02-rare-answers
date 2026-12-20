@@ -1,0 +1,12 @@
+Yardstick: logistic regression on the twins' facts, trained on the other 12434 SHED respondents, predicting our 500.
+Item      Real %  Pred %  Ranking  Match   Lazy
+BK1          9.0     6.9      90%   90.5   93.2
+BK2_a        8.6     9.2      79%   85.9   92.0
+BK2_b        5.7     7.3      73%   89.1   94.6
+BK2_c        4.8     5.1      92%   92.9   95.8
+BK47_a      16.4    16.1      61%   72.7   83.4
+A0          33.4    33.6      66%   58.0   66.0
+C2A         80.0    80.3      92%   82.6   82.0
+BNPL1       15.2    17.1      76%   77.2   86.2
+S16_a        6.8     8.7      72%   86.7   93.2
+Ranking: 50% = coin flip. Match = expected share of the 500 matched; Lazy = always the most common answer.
