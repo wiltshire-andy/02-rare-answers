@@ -25,7 +25,7 @@
 /* VOICE a newspaper data article: mostly text, a few plain charts that each make one point
    COLOUR white ground, ink for real people, Sonnet orange for the AI twins (same orange as piece one)
    LAYOUT one reading column; charts a little wider than the text on laptops, full width on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151b);--ink:light-dark(#121a22,#eef1f4);--mute:light-dark(#56606b,#a9b3bd);--rule:light-dark(#e3e7eb,#26313b);--grid:light-dark(#eef1f4,#1d2731);--son:light-dark(#eb6834,#e8703f);--no:light-dark(#d5dbe1,#33404c);--track:light-dark(#9aa4ae,#6b7782);--pill:light-dark(#c4501f,#e8703f);--pill-ink:light-dark(#ffffff,#10151b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151b);--ink:light-dark(#121a22,#eef1f4);--mute:light-dark(#56606b,#a9b3bd);--rule:light-dark(#e3e7eb,#26313b);--grid:light-dark(#eef1f4,#1d2731);--son:light-dark(#eb6834,#e8703f);--no:light-dark(#d5dbe1,#33404c);--track:light-dark(#9aa4ae,#6b7782);--pill:light-dark(#eb6834,#e8703f);--pill-ink:#121a22}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -79,6 +79,17 @@ svg .fade.off{opacity:0}
 .pcard.rich .chips li{background:light-dark(#fdeee7,#3a2418);border-color:light-dark(#f6c9b3,#6b3a22)}
 .chips li.off{opacity:0;transform:translateY(6px)}
 @media(max-width:560px){.personas{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:14px}
+.brow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;align-items:center;gap:12px}
+.bl{font-size:15px;line-height:1.3}
+.bt{height:22px;background:var(--grid);border-radius:3px;overflow:hidden}
+.bt i{display:block;height:100%;width:calc(var(--v) * 1%);background:var(--track);border-radius:3px;transition:width 1s cubic-bezier(.3,.7,.3,1)}
+.brow.hi .bt i{background:var(--son)}
+.brow b{font:700 15px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.brow.hi b,.brow.hi .bl{color:light-dark(#c4501f,#f08a5d);font-weight:600}
+#fig-lazy.pre .bt i{width:0}
+@media(max-width:560px){.brow{grid-template-columns:minmax(0,1fr) 4.2em;row-gap:4px}.bl{grid-column:1 / -1}}
+.psub2{font-size:13.5px;color:var(--mute);margin:-6px 0 8px}
 .state-note{font-size:14.5px;line-height:1.45;margin:10px 0 0;min-height:2.9em}
 .state-note b{font-weight:600}
 .grids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,40px)}
@@ -184,6 +195,20 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <p>The other models yielded the same pattern. Overall, 34 of the 37 misses with a direction were under-reports rather than over-reports. This was true whether the core or rich persona was used.</p>
 <p>Upon examination, the reason is clear: each twin gives the single most likely answer for someone like its person. For example, the most likely answer to “did you take a payday loan?” is no, even among low-income people, where only about 13% did. Five hundred individually plausible answers from AI respondents add up to a sample where nobody takes payday loans.</p>
 <p>You can see the same effect when comparing humans directly with their AI twins. The match rate of 80 to 85% is ostensibly pretty good. But with the “lazy guess,” i.e., where every synthetic respondent gives the most common human response, the match rate is 84.8%. The twins, not surprisingly, were in effect using the lazy guess strategy. The human sample gave 125 different combinations of answers, while Sonnet’s 500 twins gave only 19.</p>
+</div>
+
+<figure class="wide" id="fig-lazy">
+  <p class="fig-h">Sonnet’s twins agree more with the lazy guess than with their own real person</p>
+  <p class="fig-sub">Share of answers that match, averaged across the ten scored questions (Claude Sonnet, rich personas)</p>
+  <div class="bars">
+    <div class="brow"><span class="bl">Twin vs its own real person</span><span class="bt"><i style="--v:85.3"></i></span><b data-v="85.3">85.3%</b></div>
+    <div class="brow"><span class="bl">Lazy guess vs each real person</span><span class="bt"><i style="--v:84.8"></i></span><b data-v="84.8">84.8%</b></div>
+    <div class="brow hi"><span class="bl">Twin vs the lazy guess</span><span class="bt"><i style="--v:92.4"></i></span><b data-v="92.4">92.4%</b></div>
+  </div>
+  <figcaption>Lazy guess: every respondent gives the real sample’s most common answer to each question. 500 twins and their 500 real people.</figcaption>
+</figure>
+
+<div class="col">
 
 <h2>Can it be fixed?</h2>
 <p>Vendors mostly try to fix this by anchoring their models to real survey data. They often train on large banks of past surveys, or start from a client’s own sample and expand on it. A <a href="https://arxiv.org/abs/2411.10109">Stanford-led study</a> went deeper and generated each twin from a two-hour interview with its human counterpart. I am limited by not having access to extensive human data, but I wanted to experiment with two feasible approaches to mitigate the issue:</p>
@@ -196,10 +221,10 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <figure class="wide" id="fig-dice">
   <p class="fig-h">Why likelihood succeeds where yes/no fails</p>
   <p class="fig-sub">An illustration: 100 twins who estimated their likelihood of taking a payday loan at 5%</p>
-  <div class="dice-bar"><span>The right panel shows one roll of the dice.</span><button class="roll" type="button" id="roll">Roll again</button></div>
+  <div class="dice-bar"><span>The right panel shows one roll of the dice.</span><button class="roll" type="button" id="roll"><span aria-hidden="true">🎲</span> Roll again</button></div>
   <div class="grids">
-    <div><h4>Ask each twin for one answer</h4><p class="cnt">0 <small>say yes</small></p><svg class="g1" role="img" aria-label="100 dots, none answering yes"></svg></div>
-    <div><h4>Ask for a prediction, then roll the dice</h4><p class="cnt y"><span id="dice-n">0</span> <small>say yes on this roll</small></p><svg class="g2" role="img" aria-label="100 dots, about five answering yes"></svg></div>
+    <div><h4>Ask each twin for one answer</h4><p class="cnt">0 <small>say yes</small></p><p class="psub2">“No” is each twin’s most likely answer</p><svg class="g1" role="img" aria-label="100 dots, none answering yes"></svg></div>
+    <div><h4>Ask for a prediction, then roll the dice</h4><p class="cnt y"><span id="dice-n">0</span> <small>say yes on this roll</small></p><p class="psub2">Each twin’s roll comes up yes 5% of the time</p><svg class="g2" role="img" aria-label="100 dots, about five answering yes"></svg></div>
   </div>
   <div class="key" style="margin-top:12px"><span><i class="no"></i>Says no</span><span><i class="twin"></i>Says yes</span></div>
   <figcaption>For each twin, a 5% chance means “no” is the most likely answer. When averaged, about 5 in 100 come up yes; any one roll can land a few above or below.</figcaption>
@@ -317,7 +342,7 @@ const NOTES = {
   odds: "<b>Ask for a prediction.</b> Every behavior lands within four points of the real share, and none counts as a miss. No survey figures went in."
 };
 
-// Motion: each chart fades in once about a third of it is on screen, then builds once.
+// Motion: each chart fades in once most of it is on screen, waits a moment, then builds once.
 // Reduced motion or no IntersectionObserver: charts start in their final state.
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
 const wait = ms => new Promise(r => setTimeout(r, STILL ? 0 : ms));
@@ -325,9 +350,11 @@ function onReveal(fig, fn){
   if(STILL){ fn(); return; }
   fig.classList.add("reveal");
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if(!e.isIntersecting || e.intersectionRatio < 0.35) return;
-    io.disconnect(); fig.classList.add("in"); fn();
-  }), {threshold:[0, 0.35, 0.6]});
+    if(!e.isIntersecting) return;
+    const tall = fig.offsetHeight > 0.9 * innerHeight;
+    if(e.intersectionRatio < (tall ? 0.35 : 0.65)) return;
+    io.disconnect(); fig.classList.add("in"); setTimeout(fn, 300);
+  }), {threshold:[0, 0.35, 0.5, 0.65, 0.8]});
   io.observe(fig);
 }
 
@@ -529,6 +556,23 @@ onReveal($("#fig-age"), () => { if(!STILL){ ageDrawn = true; ageChart(true); } }
         c.textContent = Math.round(+c.dataset.v * (1 - Math.pow(1 - t, 3))) + "%";
       });
       if(!done) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+// ---- lazy guess: bars grow and the shares count up ----
+{
+  const fig = $("#fig-lazy"), nums = [...fig.querySelectorAll("b[data-v]")];
+  if(!STILL){ fig.classList.add("pre"); nums.forEach(n => n.textContent = "0%"); }
+  onReveal(fig, () => {
+    if(STILL) return;
+    fig.classList.remove("pre");
+    const t0 = performance.now(), dur = 1000;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      nums.forEach(n => n.textContent = (+n.dataset.v * e).toFixed(1) + "%");
+      if(t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   });
