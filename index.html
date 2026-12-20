@@ -32,7 +32,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17.5px/1.65 var(--f-text);overflow-x:clip}
 article{padding:clamp(28px,5vw,64px) max(5vw,18px) 24px}
 .col{max-width:660px;margin:0 auto}
-.wide{max-width:760px;margin:0 auto}
+.wide{max-width:660px;margin:0 auto}
 h1{font:700 clamp(32px,5vw,48px)/1.08 var(--f-display);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
 h2{font:700 clamp(22px,2.6vw,26px)/1.2 var(--f-display);letter-spacing:-.01em;margin:44px 0 10px}
 .dek{font-size:clamp(18px,1.8vw,20px);line-height:1.5;color:var(--mute);margin:0}
@@ -79,17 +79,23 @@ svg .fade.off{opacity:0}
 .pcard.rich .chips li{background:light-dark(#fdeee7,#3a2418);border-color:light-dark(#f6c9b3,#6b3a22)}
 .chips li.off{opacity:0;transform:translateY(6px)}
 @media(max-width:560px){.personas{grid-template-columns:minmax(0,1fr)}}
-.bars{display:grid;gap:14px}
-.brow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;align-items:center;gap:12px}
-.bl{font-size:15px;line-height:1.3}
-.bt{height:22px;background:var(--grid);border-radius:3px;overflow:hidden}
-.bt i{display:block;height:100%;width:calc(var(--v) * 1%);background:var(--track);border-radius:3px;transition:width 1s cubic-bezier(.3,.7,.3,1)}
-.brow.hi .bt i{background:var(--son)}
-.brow b{font:700 15px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
-.brow.hi b,.brow.hi .bl{color:light-dark(#c4501f,#f08a5d);font-weight:600}
-#fig-lazy.pre .bt i{width:0}
-@media(max-width:560px){.brow{grid-template-columns:minmax(0,1fr) 4.2em;row-gap:4px}.bl{grid-column:1 / -1}}
+table.lazy{font-size:14px;table-layout:fixed}
+table.lazy th,table.lazy td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+table.lazy thead th{font:600 12.5px/1.25 Inter,sans-serif;color:var(--mute)}
+table.lazy th[scope=row]{font-weight:500;line-height:1.3;padding-left:0}
+table.lazy thead th:first-child{width:auto;padding-left:0}
+table.lazy .lz{width:6.6em;font-weight:700;background:var(--grid)}
+table.lazy .lz small{font-weight:500;color:var(--mute);font-size:11.5px}
+table.lazy thead .lz small{display:block}
+table.lazy .p{width:3.4em;text-align:center;color:var(--mute);transition:opacity .4s ease,background-color .4s ease,color .4s ease}
+table.lazy td.p.diff{background:var(--ink);color:var(--bg);font-weight:700}
+table.lazy tr.tot th,table.lazy tr.tot td{border-bottom:0;font-weight:700;color:var(--ink);padding-top:10px}
+table.lazy tr.tot .lz{background:none}
+#fig-lazy.pre .p{opacity:0}
+#fig-lazy.pre2 td.p.diff{background:transparent;color:var(--mute);font-weight:400}
+@media(max-width:560px){table.lazy{font-size:12.5px}table.lazy .lz{width:4.6em}table.lazy .p{width:2.7em}table.lazy th,table.lazy td{padding:6px 3px}table.lazy .lz small{display:block}}
 .psub2{font-size:13.5px;color:var(--mute);margin:-6px 0 8px}
+.sep{padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:30px}
 .state-note{font-size:14.5px;line-height:1.45;margin:10px 0 0;min-height:2.9em}
 .state-note b{font-weight:600}
 .grids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,40px)}
@@ -166,7 +172,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <p>The twins answered a set of ten survey questions in the same wording and format as the SHED study, measuring: having a bank account, buying money orders or cashing checks somewhere other than a bank, payday loans, credit card fraud, credit, buy now pay later (BNPL), and crypto.</p>
 </div>
 
-<figure class="wide" id="fig-persona">
+<figure class="wide sep" id="fig-persona">
   <p class="fig-h">What each twin knew about its real person</p>
   <div class="personas">
     <div class="pcard"><h4>Core persona</h4><p class="psub">Every twin</p><ul class="chips"><li>Age</li><li>Gender</li><li>Region</li><li>Metro or non-metro</li><li>Household income</li><li>Household members</li></ul></div>
@@ -183,7 +189,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <p>At an aggregate level, uncommon items all but disappear. Here are the <span class="rp">real people</span> next to <span class="tw">Sonnet’s richer twins</span>:</p>
 </div>
 
-<figure class="wide" id="fig-gap">
+<figure class="wide sep" id="fig-gap">
   <p class="fig-h">Most of the uncommon behaviors fall to near zero among Sonnet’s twins</p>
   <p class="fig-sub">Share who did each in the past year: 500 real people vs their AI twins (Claude Sonnet, rich personas, one answer per question)</p>
   <div class="key"><span><i class="real"></i>Real people</span><span><i class="twin"></i>Sonnet twins</span><span><b class="zero">0%</b>No twin said yes</span></div>
@@ -198,14 +204,25 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 </div>
 
 <figure class="wide" id="fig-lazy">
-  <p class="fig-h">Sonnet’s twins agree more with the lazy guess than with their own real person</p>
-  <p class="fig-sub">Share of answers that match, averaged across the ten scored questions (Claude Sonnet, rich personas)</p>
-  <div class="bars">
-    <div class="brow"><span class="bl">Twin vs its own real person</span><span class="bt"><i style="--v:85.3"></i></span><b data-v="85.3">85.3%</b></div>
-    <div class="brow"><span class="bl">Lazy guess vs each real person</span><span class="bt"><i style="--v:84.8"></i></span><b data-v="84.8">84.8%</b></div>
-    <div class="brow hi"><span class="bl">Twin vs the lazy guess</span><span class="bt"><i style="--v:92.4"></i></span><b data-v="92.4">92.4%</b></div>
-  </div>
-  <figcaption>Lazy guess: every respondent gives the real sample’s most common answer to each question. 500 twins and their 500 real people.</figcaption>
+  <p class="fig-h">The lazy guess: give everyone the most common answer</p>
+  <p class="fig-sub">One answer sheet for all 500 people, next to four real people drawn at random. Highlighted answers are where a person differs from it.</p>
+  <table class="lazy">
+  <thead><tr><th scope="col">Question</th><th scope="col" class="lz">Lazy guess <small>(share giving it)</small></th><th scope="col" class="p">A</th><th scope="col" class="p">B</th><th scope="col" class="p">C</th><th scope="col" class="p">D</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Has a bank account</th><td class="lz">Yes <small>93%</small></td><td class="p">Yes</td><td class="p">Yes</td><td class="p">Yes</td><td class="p">Yes</td></tr>
+<tr><th scope="row">Money order outside a bank</th><td class="lz">No <small>92%</small></td><td class="p">No</td><td class="p">No</td><td class="p">No</td><td class="p">No</td></tr>
+<tr><th scope="row">Check cashed outside a bank</th><td class="lz">No <small>95%</small></td><td class="p">No</td><td class="p">No</td><td class="p">No</td><td class="p">No</td></tr>
+<tr><th scope="row">Payday loan</th><td class="lz">No <small>96%</small></td><td class="p">No</td><td class="p">No</td><td class="p">No</td><td class="p">No</td></tr>
+<tr><th scope="row">Card fraud or scam</th><td class="lz">No <small>83%</small></td><td class="p">No</td><td class="p">No</td><td class="p">No</td><td class="p diff">Yes</td></tr>
+<tr><th scope="row">Confidence of credit approval</th><td class="lz">Very <small>61%</small></td><td class="p">Very</td><td class="p">Very</td><td class="p">Very</td><td class="p">Very</td></tr>
+<tr><th scope="row">Applied for credit</th><td class="lz">No <small>66%</small></td><td class="p">No</td><td class="p diff">Yes</td><td class="p diff">Yes</td><td class="p">No</td></tr>
+<tr><th scope="row">Has a credit card</th><td class="lz">Yes <small>82%</small></td><td class="p">Yes</td><td class="p">Yes</td><td class="p">Yes</td><td class="p">Yes</td></tr>
+<tr><th scope="row">Used buy now, pay later</th><td class="lz">No <small>86%</small></td><td class="p">No</td><td class="p diff">Yes</td><td class="p diff">Yes</td><td class="p">No</td></tr>
+<tr><th scope="row">Crypto</th><td class="lz">No <small>93%</small></td><td class="p">No</td><td class="p">No</td><td class="p">No</td><td class="p diff">Yes</td></tr>
+  <tr class="tot"><th scope="row">Answers matching the lazy guess (of 10)</th><td class="lz">10</td><td class="p">10</td><td class="p">8</td><td class="p">8</td><td class="p">8</td></tr>
+  </tbody>
+  </table>
+  <figcaption>These four match 34 of 40 answers (85%), about the same as the lazy guess does across all 500 people (84.8%). It gets there without knowing anything about anyone. Shares are of the 500 real people, unweighted. “Very” = very confident.</figcaption>
 </figure>
 
 <div class="col">
@@ -236,7 +253,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <p>But asking for the odds significantly changed <span class="tw">Sonnet’s results</span>, which improved from 8 misses across behaviors to 1.</p>
 </div>
 
-<figure class="wide" id="fig-fix">
+<figure class="wide sep" id="fig-fix">
   <p class="fig-h">Asking for the odds yields almost no misses</p>
   <p class="fig-sub">Share who did each in the past year: real people vs Sonnet’s twins (rich personas), by how the twins were asked</p>
   <div class="seg" role="group" aria-label="How the twins were asked">
@@ -253,7 +270,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <div class="col">
 <p>So the models know the difference between rarity and non-existence. The single-answer format was just obscuring it.</p>
 <p>Importantly, it’s still true that each twin doesn’t actually know its human counterpart. I built a basic statistical model, trained on the other 12,400 people in the SHED sample, using exactly the same persona items. I then compared Sonnet’s results to the model predictions on uncommon items: for each behavior, how often does a real user get higher odds than a non-user? Note that a coin flip scores 50%.</p>
-<div id="fig-rank">
+<div id="fig-rank" class="sep">
 <table>
 <thead><tr><th>Behavior</th><th class="n">Sonnet’s odds</th><th class="n">Basic statistical model</th></tr></thead>
 <tbody>
@@ -271,7 +288,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <p>The exception here was a relative failure on credit card fraud, where Sonnet pointed at the wrong people. In the full SHED survey, fraud roughly doubles with age, from about 10% of people under 35 to about 21% of those 55 and older. <span class="tw">Sonnet’s odds</span> went the other way, from 13% for the youngest group to 9% for those 75 and older.</p>
 </div>
 
-<figure class="wide" id="fig-age">
+<figure class="wide sep" id="fig-age">
   <p class="fig-h">Sonnet fails to predict how age influences fraud rates</p>
   <p class="fig-sub">Credit card fraud or scam in the past year, by age</p>
   <svg class="age" role="img" aria-label="Line chart: real fraud rates rise with age from 9.7% to about 21%; Sonnet's average odds fall from 13% to 9%"></svg>
@@ -561,20 +578,18 @@ onReveal($("#fig-age"), () => { if(!STILL){ ageDrawn = true; ageChart(true); } }
   });
 }
 
-// ---- lazy guess: bars grow and the shares count up ----
+// ---- lazy guess: the answer sheet first, then each person, then where they differ ----
 {
-  const fig = $("#fig-lazy"), nums = [...fig.querySelectorAll("b[data-v]")];
-  if(!STILL){ fig.classList.add("pre"); nums.forEach(n => n.textContent = "0%"); }
-  onReveal(fig, () => {
+  const fig = $("#fig-lazy");
+  const cols = [0,1,2,3].map(c => [...fig.querySelectorAll("tr")].map(tr => tr.querySelectorAll(".p")[c]).filter(Boolean));
+  if(!STILL) fig.classList.add("pre", "pre2");
+  onReveal(fig, async () => {
     if(STILL) return;
+    cols.forEach((cells, c) => cells.forEach(td => td.style.transitionDelay = (c * 220) + "ms"));
     fig.classList.remove("pre");
-    const t0 = performance.now(), dur = 1000;
-    const step = now => {
-      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
-      nums.forEach(n => n.textContent = (+n.dataset.v * e).toFixed(1) + "%");
-      if(t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    await wait(4 * 220 + 500);
+    cols.flat().forEach(td => td.style.transitionDelay = "0ms");
+    fig.classList.remove("pre2");
   });
 }
 
