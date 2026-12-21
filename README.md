@@ -3,7 +3,7 @@
 Piece two of [The Test Cell](https://thetestcell.substack.com) by Andy Wiltshire.
 Live page: https://wiltshire-andy.github.io/02-rare-answers/
 
-I drew 500 real respondents from the Federal Reserve's 2025 Survey of Household Economics and Decisionmaking (SHED), gave each an AI twin, and asked the twins ten of the survey's questions. Asked for one answer each, the twins almost never reported the less common behaviors (payday loans, card fraud, crypto). Asked for a likelihood instead, with the yes/no answer then rolled from it, Claude Sonnet's twins came back close to the real totals. Two small local models did not.
+I drew 500 real respondents from the Federal Reserve's 2025 Survey of Household Economics and Decisionmaking (SHED), gave each an AI twin, and asked the twins ten of the survey's questions. Asked for one answer each, Claude Sonnet's twins almost never reported the less common behaviors (payday loans, card fraud, crypto). Asked for a likelihood instead, with the yes/no answer then rolled from it, they came back close to the real totals. Of the two small local models, Gemma improved but had more misses than Sonnet, and qwen did not improve.
 
 ## Files
 
@@ -15,7 +15,7 @@ I drew 500 real respondents from the Federal Reserve's 2025 Survey of Household 
 | `code/` | Every script used, in run order below |
 | `data/personas.csv` | The 500 twins' persona facts (core and rich), from each real person's SHED answers |
 | `data/human_answers.csv` | The same 500 people's real answers to the ten questions, with survey weights |
-| `data/prompts*.json` | Every prompt sent: single answer (`prompts.json`), invite variation (`prompts_nice.json`), likelihood (`prompts_odds.json`) |
+| `data/prompts*.json` | Every prompt sent: single answer (`prompts.json`), elicit variation (`prompts_nice.json`), likelihood (`prompts_odds.json`) |
 | `data/results_*.csv` | Raw model replies, one row per call: `results_{model}.csv` (single answer, core and rich), `results_nice_{model}.csv`, `results_odds_{model}.csv` |
 | `data/rolled_panel_*.csv` | One seeded dice roll of each model's likelihoods into yes/no answers |
 | `data/yardstick_predictions.csv` | The basic statistical model's predictions for the 500 people |
@@ -30,7 +30,7 @@ Run the scripts from one folder that holds the data files (the scripts read and 
 1. `make_personas.py`: draw the 500 people from the SHED file (fixed seed) and write `personas.csv` and `human_answers.csv`
 2. `make_prompts.py`, `make_prompts_02b.py`: build the prompts
 3. `run_sonnet_cli.py` (Claude Sonnet through Claude Code's non-interactive mode) and `run_local.py` (Gemma 4 E4B and qwen3.5 9B through Ollama): collect replies
-4. `analyze.py`, `extra_analysis.py`: score the single-answer and invite-variation runs
+4. `analyze.py`, `extra_analysis.py`: score the single-answer and elicit-variation runs
 5. `yardstick.py`: fit the basic statistical model on the other 12,434 SHED respondents
 6. `odds_parse.py`, `analyze_odds.py`, `extra_02b.py`: score the likelihood runs, roll the dice, rank people, and break fraud down by age
 

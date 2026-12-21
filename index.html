@@ -157,7 +157,6 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <h2>The setup</h2>
 <p>I selected a sample of 500 real people at random from the Federal Reserve’s 2025 <a href="https://www.federalreserve.gov/consumerscommunities/shed_data.htm">Survey of Household Economics and Decisionmaking</a> (SHED), a public survey of about 12,900 US adults. Then I created an AI twin for each of them.</p>
 <p>Each twin got a short persona based on its real person’s age, gender, region, metro vs. non-metro locale, household income, and household members. A richer persona version added six more details about the person, including financial stability, emergency savings, own vs. rent, education, job status, and retirement savings.</p>
-<p>The twins answered a set of ten survey questions in the same wording and format as the SHED study, measuring: having a bank account, buying money orders or cashing checks somewhere other than a bank, payday loans, credit card fraud, credit, buy now pay later (BNPL), and crypto.</p>
 </div>
 
 <figure class="wide sep" id="fig-persona">
@@ -170,6 +169,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 </figure>
 
 <div class="col">
+<p>The twins answered a set of ten survey questions in the same wording and format as the SHED study, measuring: having a bank account, buying money orders or cashing checks somewhere other than a bank, payday loans, credit card fraud, credit, buy now pay later (BNPL), and crypto.</p>
 <p>I ran three models: Claude Sonnet, a frontier model, and two small open models that run on my laptop (Google’s Gemma and Alibaba’s qwen). Then I compared the twins’ responses to their human counterparts.</p>
 <p>For evaluation purposes, a “miss” was defined as a result more than 10 points off the real figure, or, for behaviors under 10%, less than half or more than double the real rate.</p>
 
@@ -179,21 +179,21 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 
 <figure class="wide sep" id="fig-gap">
   <p class="fig-h">Most of the uncommon behaviors fall to near zero among Sonnet’s twins</p>
-  <p class="fig-sub">Share who did each in the past year: 500 real people vs their AI twins (Claude Sonnet, rich personas, one answer per question)</p>
+  <p class="fig-sub">Share who did each in the past year (no bank account: at the time of the survey): 500 real people vs their AI twins (Claude Sonnet, rich personas, one answer per question)</p>
   <div class="key"><span><i class="real"></i>Real people</span><span><i class="twin"></i>Sonnet twins</span><span><b class="zero">0%</b>No twin said yes</span></div>
   <svg class="dots" role="img" aria-label="Dot chart comparing real people with Sonnet twins on seven behaviors"></svg>
   <figcaption>Real people: SHED 2025, the same 500 respondents the twins were built from, weighted to the US adult population. Twins: Claude Sonnet, one answer per twin.</figcaption>
 </figure>
 
 <div class="col">
-<p>The other models yielded the same pattern. Overall, 34 of the 37 misses with a direction were under-reports rather than over-reports. This was true whether the core or rich persona was used.</p>
-<p>Upon examination, the reason is clear: each twin gives the single most likely answer for someone like its person. For example, the most likely answer to “did you take a payday loan?” is no, even among low-income people, where only about 13% did. Five hundred individually plausible answers from AI respondents add up to a sample where nobody takes payday loans.</p>
+<p>Gemma showed a similar pattern, although qwen was more erratic, with fewer misses but more over-reports. Overall, 34 of the 37 misses with a direction were under-reports rather than over-reports. This was true whether the core or rich persona was used.</p>
+<p>Upon examination, the reason is clear: each twin gives the single most likely answer for someone like its person. For example, the most likely answer to “did you take a payday loan?” is no, even among those with household incomes under $50,000, where only about 10% did in the full survey. Five hundred individually plausible answers from AI respondents add up to a sample where nobody takes payday loans.</p>
 <p>You can see the same effect when comparing humans directly with their AI twins. The match rate of 80 to 85% is ostensibly pretty good. But with the “lazy guess,” i.e., where every synthetic respondent gives the most common human response, the match rate is 84.8%. The twins, not surprisingly, were in effect using the lazy guess strategy. The human sample gave 125 different combinations of answers, while Sonnet’s 500 twins gave only 19.</p>
 
 <h2>Can it be fixed?</h2>
 <p>Vendors mostly try to fix this by anchoring their models to real survey data. They often train on large banks of past surveys, or start from a client’s own sample and expand on it. A <a href="https://arxiv.org/abs/2411.10109">Stanford-led study</a> went deeper and generated each twin from a two-hour interview with its human counterpart. I am limited by not having access to extensive human data, but I wanted to experiment with two feasible approaches to mitigate the issue:</p>
 <ol>
-<li><b>Invite variation:</b> Add one line in the prompt: “Real people don’t always fit their profile; some have unexpected circumstances.” This is the lowest-hanging fruit.</li>
+<li><b>Elicit variation:</b> Add one line in the prompt: “Real people don’t always fit their profile; some have unexpected circumstances.” This is the lowest-hanging fruit.</li>
 <li><b>Ask for a prediction:</b> Have each twin estimate the likelihood (0 to 100), then transform that into a yes/no answer. No outside data is needed, as the models independently generate the odds.</li>
 </ol>
 </div>
@@ -212,16 +212,16 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 
 <div class="col">
 <h2>What works (and what doesn’t)</h2>
-<p>The prompt inviting variation did nothing, as Sonnet’s twins still missed 8 of the 10 questions. The same held for the other models.</p>
+<p>The prompt intended to elicit variation didn’t work, as Sonnet’s twins still missed 8 of the 10 questions. The prompt also failed to improve the other models’ results.</p>
 <p>But asking for the odds significantly changed <span class="tw">Sonnet’s results</span>, which improved from 8 misses across behaviors to 1.</p>
 </div>
 
 <figure class="wide sep" id="fig-fix">
   <p class="fig-h">Asking for the odds yields almost no misses</p>
-  <p class="fig-sub">Share who did each in the past year: real people vs Sonnet’s twins (rich personas), by how the twins were asked</p>
+  <p class="fig-sub">Share who did each in the past year (no bank account: at the time of the survey): real people vs Sonnet’s twins (rich personas), by how the twins were asked</p>
   <div class="seg" role="group" aria-label="How the twins were asked">
     <button type="button" data-k="one" aria-pressed="false">One answer</button>
-    <button type="button" data-k="nice" aria-pressed="false">Invite variation</button>
+    <button type="button" data-k="nice" aria-pressed="false">Elicit variation</button>
     <button type="button" data-k="odds" aria-pressed="true">Ask for a prediction</button>
   </div>
   <div class="key"><span><i class="real"></i>Real people</span><span><i class="twin"></i>Sonnet twins</span><span><b class="zero">0%</b>No twin said yes</span></div>
@@ -242,12 +242,13 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <tr><td>Money order outside a bank</td><td class="n son" data-v="78">78%</td><td class="n" data-v="79">79%</td><td class="n dif" data-d="-1">−1</td></tr>
 <tr><td>Check cashed outside a bank</td><td class="n son" data-v="68">68%</td><td class="n" data-v="73">73%</td><td class="n dif" data-d="-5">−5</td></tr>
 <tr><td>Crypto</td><td class="n son" data-v="68">68%</td><td class="n" data-v="72">72%</td><td class="n dif" data-d="-4">−4</td></tr>
+<tr><td>Buy now, pay later</td><td class="n son" data-v="68">68%</td><td class="n" data-v="76">76%</td><td class="n dif" data-d="-9">−9</td></tr>
 <tr><td>Credit card fraud or scam</td><td class="n son" data-v="45">45%</td><td class="n" data-v="61">61%</td><td class="n dif" data-d="-16">−16</td></tr>
 </tbody>
 </table>
-<p style="font-size:13px;color:var(--mute);margin-top:8px">Ranking score: how often a real user gets higher odds than a real non-user. 50% is a coin flip; 100% is perfect. Difference: Sonnet minus the model, in points.</p>
+<p style="font-size:13px;color:var(--mute);margin-top:8px">Ranking score: how often a real user gets higher odds than a real non-user. 50% is a coin flip; 100% is perfect. Difference: Sonnet minus the model, in points, calculated before rounding.</p>
 </div>
-<p>The results were illuminating: most items were a virtual tie, with Sonnet performing slightly worse than the model. It turns out that each twin knows about as much about its counterpart as a spreadsheet model does.</p>
+<p>The results were illuminating: most items were close, with Sonnet performing slightly worse than the model. It turns out that each twin knows about as much about its counterpart as a spreadsheet model does.</p>
 <p>The exception here was a relative failure on credit card fraud, where Sonnet pointed at the wrong people. In the full SHED survey, fraud roughly doubles with age, from about 10% of people under 35 to about 21% of those 55 and older. <span class="tw">Sonnet’s odds</span> went the other way, from 13% for the youngest group to 9% for those 75 and older.</p>
 </div>
 
@@ -259,20 +260,20 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 </figure>
 
 <div class="col">
-<p>There are a few other important limitations. Realistic aggregates mean some uncommon answers land on the wrong people: Sonnet’s odds would pick out only about 10 to 18% of the real users of each rare behavior, a limit the statistical model shares. Also, the fix only worked for Sonnet, as Gemma’s odds stayed too low (3 misses), and qwen’s went far too high (6 misses; it put money orders at 32%, against a real 9%).</p>
+<p>There are a few other important limitations. Realistic aggregates mean some uncommon answers land on the wrong people: Sonnet’s odds would pick out only about 10 to 18% of the real users of each rare behavior, a limit the statistical model shares. Also, the fix worked best for Sonnet. Gemma reduced its misses but was worse at matching twin to human. qwen’s odds went too high (6 misses, including money orders at 32% against a real 9%).</p>
 
 <h2>What a buyer should ask</h2>
 <ol>
-<li><b>Does each twin give one answer, or work from probabilities?</b> One answer per twin will minimize or negate the uncommon behaviors, even with a frontier model.</li>
+<li><b>Does each twin give one answer, or work from probabilities?</b> One answer per twin will usually minimize or negate the uncommon behaviors, even with a frontier model.</li>
 <li><b>What’s the most relevant published data and does it include my behaviors?</b> Sonnet’s likelihood predictions may rely on widely published figures. The prediction method may not work when such figures are unavailable.</li>
 <li><b>How is accuracy gauged and validated?</b> There are at least three ways of measuring accuracy: matching totals, matching individual answers, and improving on the lazy guess.</li>
 <li><b>Can an AI twin sample predict anything beyond a model on your own data?</b> Running a statistical model on your data is fast, informative, and relatively cheap, especially when aided by a frontier model.</li>
-<li><b>Which model is underneath AI respondents?</b> The fix worked for Sonnet, a frontier model, and failed for two small ones.</li>
+<li><b>Which model is underneath AI respondents?</b> The fix worked best for Sonnet, a frontier model. It helped one small model (Gemma) but not the other (qwen).</li>
 </ol>
 
 <h2>Verdict</h2>
-<p>AI twins won’t affirmatively respond to rare items in a representative way when asked about them the same way that human respondents are. But they’re aware of the relative rarity of each individual item and can even produce good estimates of their frequency among the population.</p>
-<p>While each twin can’t accurately project its human counterpart’s rare experiences based purely on its persona any better than a statistical model, their knowledge of population-level data allows for accurate sample statistics.</p>
+<p>AI twins won’t affirmatively respond to rare items in a representative way when asked about them the same way that human respondents are. But a quality model is likely aware of the relative rarity among items, and can produce good estimates of their frequency among the population.</p>
+<p>While each twin can’t accurately project its human counterpart’s rare experiences based purely on its persona any better than a statistical model, a quality model’s knowledge of population-level data allows for accurate sample statistics.</p>
 <p>So when buying synthetic respondents, it’s important to understand what their behaviors appear to represent vs. what they actually “know” about their human twins.</p>
 
 <h2>How I did this</h2>
@@ -280,7 +281,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <li><b>Data:</b> the Federal Reserve’s SHED 2025 public file (12,934 respondents). 500 drawn at random with a fixed seed. All shares use the survey’s population weights. Each twin is compared with its own real person. Scoring against the full survey instead gives the same conclusions.</li>
 <li><b>Questions:</b> ten SHED items in SHED’s wording and order, with “and/or your spouse or partner” added for people who live with one, as the survey does. One independent call per twin.</li>
 <li><b>Models:</b> Claude Sonnet through Claude Code’s non-interactive mode (tools off, a one-line neutral system prompt). Gemma 4 E4B and qwen3.5 9B through Ollama on my laptop (temperature 1.0, fixed seeds).</li>
-<li><b>Conditions:</b> core and rich personas with single answers; rich personas with “invite variation”; rich personas with a likelihood prediction. 500 twins per model per condition.</li>
+<li><b>Conditions:</b> core and rich personas with single answers; rich personas with “elicit variation”; rich personas with a likelihood prediction. The likelihood prompt also told the twins, “We only know a little about you.” 500 twins per model per condition.</li>
 <li><b>Statistical model:</b> a logistic regression (scikit-learn defaults) trained on the other 12,434 respondents with survey weights, using the twins’ facts.</li>
 <li><b>Ranking score:</b> the share of all user and non-user pairs in which the real user gets the higher odds (known as AUC). With only 21 to 40 real users per rare behavior, differences of a few points are within noise.</li>
 <li><b>Caveats:</b> the real figures are what people reported, not audited facts. Sonnet may know these rates from published statistics.</li>
@@ -318,7 +319,7 @@ const ITEMS = [
 ];
 const NOTES = {
   one:  "<b>One answer.</b> Six of the seven behaviors land at or near zero. Only buy now, pay later keeps a real share, a little over half the true rate.",
-  nice: "<b>Invite variation.</b> One added line about unexpected circumstances. The twins’ answers barely move.",
+  nice: "<b>Elicit variation.</b> One added line about unexpected circumstances. The twins’ answers barely move.",
   odds: "<b>Ask for a prediction.</b> Every behavior lands within four points of the real share, and none counts as a miss. No survey figures went in."
 };
 
