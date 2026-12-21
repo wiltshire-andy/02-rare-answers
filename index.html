@@ -96,6 +96,9 @@ th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule)
 th{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--mute)}
 td.n,th.n{text-align:right;padding-right:0;padding-left:10px;white-space:nowrap}
 td.son{color:var(--son);font-weight:600}
+td.dif{color:var(--mute)}
+#fig-rank .sm{display:none}
+@media(max-width:560px){#fig-rank .lg{display:none}#fig-rank .sm{display:inline}#fig-rank table{font-size:14.5px}#fig-rank td.n,#fig-rank th.n{padding-left:8px}}
 article a{color:inherit;text-decoration:underline;text-decoration-color:var(--tc-mag-ul);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .15s}
 article a:hover{color:var(--tc-mag-ul)}
 .method{font-size:15.5px;line-height:1.6}
@@ -201,7 +204,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
   <div class="dice-bar"><span>The right panel shows one roll of the dice.</span><button class="roll" type="button" id="roll"><span aria-hidden="true">🎲</span> Roll again</button></div>
   <div class="grids">
     <div><h4>Ask each twin for one answer</h4><p class="cnt">0 <small>say yes</small></p><p class="psub2">“No” is each twin’s most likely answer</p><svg class="g1" role="img" aria-label="100 dots, none answering yes"></svg></div>
-    <div><h4>Ask for a prediction, then roll the dice</h4><p class="cnt y"><span id="dice-n">0</span> <small>say yes on this roll</small></p><p class="psub2">Each twin’s roll comes up yes 5% of the time</p><svg class="g2" role="img" aria-label="100 dots, about five answering yes"></svg></div>
+    <div><h4>Ask for a prediction, then roll the dice</h4><p class="cnt y"><span id="dice-n">0</span> <small>say yes on this roll</small></p><p class="psub2">One roll per twin, each with a 5% chance of yes</p><svg class="g2" role="img" aria-label="100 dots, about five answering yes"></svg></div>
   </div>
   <div class="key" style="margin-top:12px"><span><i class="no"></i>Says no</span><span><i class="twin"></i>Says yes</span></div>
   <figcaption>For each twin, a 5% chance means “no” is the most likely answer. When averaged, about 5 in 100 come up yes; any one roll can land a few above or below.</figcaption>
@@ -232,17 +235,17 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <p>Importantly, it’s still true that each twin doesn’t actually know its human counterpart. I built a basic statistical model, trained on the other 12,400 people in the SHED sample, using exactly the same persona items. I then compared Sonnet’s results to the model predictions on uncommon items: for each behavior, how often does a real user get higher odds than a non-user? Note that a coin flip scores 50%.</p>
 <div id="fig-rank" class="sep">
 <table>
-<thead><tr><th>Behavior</th><th class="n">Sonnet’s odds</th><th class="n">Basic statistical model</th></tr></thead>
+<thead><tr><th>Behavior</th><th class="n"><span class="lg">Sonnet’s odds</span><span class="sm">Sonnet</span></th><th class="n"><span class="lg">Basic statistical model</span><span class="sm">Model</span></th><th class="n"><span class="lg">Difference</span><span class="sm">Diff.</span></th></tr></thead>
 <tbody>
-<tr><td>Payday loan</td><td class="n son" data-v="90">90%</td><td class="n" data-v="92">92%</td></tr>
-<tr><td>No bank account</td><td class="n son" data-v="87">87%</td><td class="n" data-v="90">90%</td></tr>
-<tr><td>Money order outside a bank</td><td class="n son" data-v="78">78%</td><td class="n" data-v="79">79%</td></tr>
-<tr><td>Check cashed outside a bank</td><td class="n son" data-v="68">68%</td><td class="n" data-v="73">73%</td></tr>
-<tr><td>Crypto</td><td class="n son" data-v="68">68%</td><td class="n" data-v="72">72%</td></tr>
-<tr><td>Credit card fraud or scam</td><td class="n son" data-v="45">45%</td><td class="n" data-v="61">61%</td></tr>
+<tr><td>Payday loan</td><td class="n son" data-v="90">90%</td><td class="n" data-v="92">92%</td><td class="n dif" data-d="-2">−2</td></tr>
+<tr><td>No bank account</td><td class="n son" data-v="87">87%</td><td class="n" data-v="90">90%</td><td class="n dif" data-d="-3">−3</td></tr>
+<tr><td>Money order outside a bank</td><td class="n son" data-v="78">78%</td><td class="n" data-v="79">79%</td><td class="n dif" data-d="-1">−1</td></tr>
+<tr><td>Check cashed outside a bank</td><td class="n son" data-v="68">68%</td><td class="n" data-v="73">73%</td><td class="n dif" data-d="-5">−5</td></tr>
+<tr><td>Crypto</td><td class="n son" data-v="68">68%</td><td class="n" data-v="72">72%</td><td class="n dif" data-d="-4">−4</td></tr>
+<tr><td>Credit card fraud or scam</td><td class="n son" data-v="45">45%</td><td class="n" data-v="61">61%</td><td class="n dif" data-d="-16">−16</td></tr>
 </tbody>
 </table>
-<p style="font-size:13px;color:var(--mute);margin-top:8px">Ranking score: how often a real user gets higher odds than a real non-user. 50% is a coin flip; 100% is perfect.</p>
+<p style="font-size:13px;color:var(--mute);margin-top:8px">Ranking score: how often a real user gets higher odds than a real non-user. 50% is a coin flip; 100% is perfect. Difference: Sonnet minus the model, in points.</p>
 </div>
 <p>The results were illuminating: most items were a virtual tie, with Sonnet performing slightly worse than the model. It turns out that each twin knows about as much about its counterpart as a spreadsheet model does.</p>
 <p>The exception here was a relative failure on credit card fraud, where Sonnet pointed at the wrong people. In the full SHED survey, fraud roughly doubles with age, from about 10% of people under 35 to about 21% of those 55 and older. <span class="tw">Sonnet’s odds</span> went the other way, from 13% for the youngest group to 9% for those 75 and older.</p>
@@ -520,8 +523,8 @@ onReveal($("#fig-age"), () => { if(!STILL){ ageDrawn = true; ageChart(true); } }
 
 // ---- ranking table: scores count up from 0% ----
 {
-  const cells = [...document.querySelectorAll("#fig-rank td[data-v]")];
-  if(!STILL) cells.forEach(c => c.textContent = "0%");
+  const cells = [...document.querySelectorAll("#fig-rank td[data-v]")], difs = [...document.querySelectorAll("#fig-rank td[data-d]")];
+  if(!STILL){ cells.forEach(c => c.textContent = "0%"); difs.forEach(c => c.textContent = "0"); }
   onReveal($("#fig-rank"), () => {
     if(STILL) return;
     const t0 = performance.now(), dur = 1100;
@@ -531,6 +534,10 @@ onReveal($("#fig-age"), () => { if(!STILL){ ageDrawn = true; ageChart(true); } }
         const row = Math.floor(i / 2), t = Math.max(0, Math.min(1, (now - t0 - row * 90) / dur));
         if(t < 1) done = false;
         c.textContent = Math.round(+c.dataset.v * (1 - Math.pow(1 - t, 3))) + "%";
+      });
+      difs.forEach((c, i) => {
+        const t = Math.max(0, Math.min(1, (now - t0 - i * 90) / dur)), v = Math.round(Math.abs(+c.dataset.d) * (1 - Math.pow(1 - t, 3)));
+        c.textContent = v ? "\u2212" + v : "0";
       });
       if(!done) requestAnimationFrame(step);
     };
