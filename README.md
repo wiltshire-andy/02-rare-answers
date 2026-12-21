@@ -1,7 +1,7 @@
 # Why AI panels miss on uncommon answers, and how to fix it
 
 Piece two of [The Test Cell](https://thetestcell.substack.com) by Andy Wiltshire.
-Live page: https://ambilixer.github.io/02-rare-answers/
+Live page: https://wiltshire-andy.github.io/02-rare-answers/
 
 I drew 500 real respondents from the Federal Reserve's 2025 Survey of Household Economics and Decisionmaking (SHED), gave each an AI twin, and asked the twins ten of the survey's questions. Asked for one answer each, the twins almost never reported the less common behaviors (payday loans, card fraud, crypto). Asked for a likelihood instead, with the yes/no answer then rolled from it, Claude Sonnet's twins came back close to the real totals. Two small local models did not.
 
